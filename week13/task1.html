@@ -1,0 +1,1594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13 | React Forms — Amin</title>
+
+<!-- React libraries -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f7f3ed;
+  --surface: #fffdf9;
+  --surface-soft: #f2ebe2;
+  --text: #29251f;
+  --muted: #81776c;
+  --primary: #bd6348;
+  --primary-dark: #994a34;
+  --accent: #d9a66f;
+  --border: #e8ded2;
+  --success: #477b60;
+  --danger: #c34f4f;
+  --shadow: 0 8px 28px rgba(75, 52, 32, .07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: 0 auto;
+  padding: 35px 0;
+}
+
+header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px 30px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -.7px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hero {
+  background: #302b26;
+  color: #fffaf2;
+  padding: 42px;
+  border-radius: 22px;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 35px solid rgba(217, 166, 111, .15);
+  border-radius: 50%;
+  right: -55px;
+  top: -70px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+h1, h2, h3 {
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 12px 0;
+  letter-spacing: -1.5px;
+}
+
+h2 {
+  font-size: 23px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+p {
+  color: inherit;
+}
+
+.notice {
+  background: #f5e9dc;
+  color: #754832;
+  border-left: 4px solid var(--primary);
+  padding: 15px 18px;
+  border-radius: 9px;
+  margin: 20px 0;
+}
+
+.section-description {
+  color: var(--muted);
+  margin-top: -10px;
+  margin-bottom: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 32px rgba(75, 52, 32, .11);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.number {
+  background: #f3e2d5;
+  color: var(--primary-dark);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+}
+
+.card-description {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 12px 0 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d9cbbd;
+  border-radius: 9px;
+  background: #fffdf9;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border .2s, box-shadow .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(189, 99, 72, .12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  accent-color: var(--primary);
+  margin-right: 7px;
+}
+
+input[type="file"] {
+  background: var(--surface);
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 19px;
+  font: 600 14px 'DM Sans', sans-serif;
+  cursor: pointer;
+  margin: 8px 5px 0 0;
+  transition: background .2s, transform .2s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #e8ded2;
+  color: #514438;
+}
+
+button.secondary:hover {
+  background: #d9cabb;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.success {
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.counter {
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.output {
+  background: #302b26;
+  color: #f9e8d5;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.code {
+  background: #302b26;
+  color: #f9e8d5;
+  padding: 15px;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 13px;
+  overflow-x: auto;
+}
+
+.step-bars {
+  display: flex;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.step-bars span {
+  height: 5px;
+  flex: 1;
+  border-radius: 10px;
+  background: #dfd3c7;
+}
+
+.step-bars span.active {
+  background: var(--primary);
+}
+
+.profile-preview {
+  background: #f5e9dc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 15px;
+}
+
+.profile-photo {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+}
+
+.skill-tag {
+  display: inline-block;
+  background: #f0ded0;
+  color: #874c36;
+  border-radius: 20px;
+  padding: 6px 12px;
+  margin: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.key-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.key-item {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 0 10px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .hero {
+    padding: 28px 22px;
+  }
+
+  header {
+    padding: 20px;
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  .key-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+</head>
+
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">Amin <span>in my personal page</span></div>
+        <div class="small">Web Programming · K0126002</div>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="eyebrow">Week 13 / React Forms</div>
+    <h1>React Forms & Controlled Components</h1>
+    <p>
+        A collection of React form examples covering controlled and
+        uncontrolled inputs, validation, useRef, multi-step forms,
+        profile editing, and accessibility.
+    </p>
+
+    <div class="notice">
+        This page contains independent interactive examples.
+        Try changing the inputs, submitting forms, and opening
+        the React code sections.
+    </div>
+</section>
+
+<!-- FORM SAMPLES -->
+<h2>Form samples</h2>
+
+<div class="section-description">
+    Controlled vs uncontrolled, controlled input, select and textarea,
+    one handler, form submission, validation, and useRef.
+</div>
+
+<div class="grid">
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">01</span>
+            <h3>Controlled vs Uncontrolled</h3>
+        </div>
+        <p class="card-description">
+            Compare React state with an uncontrolled input using useRef.
+        </p>
+        <div id="demo1" class="demo"></div>
+        <details class="code">
+            <summary>VIEW REACT CODE</summary>
+            <pre>const [value, setValue] = useState("");
+
+&lt;input
+ value={value}
+ onChange={e => setValue(e.target.value)}
+/&gt;
+
+const inputRef = useRef(null);</pre>
+        </details>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">02</span>
+            <h3>Controlled Input: Search</h3>
+        </div>
+        <p class="card-description">
+            Live search with a character counter and clear button.
+        </p>
+        <div id="demo2" class="demo"></div>
+        <details class="code">
+            <summary>VIEW REACT CODE</summary>
+            <pre>const [query, setQuery] = useState("");
+
+&lt;input
+ value={query}
+ maxLength={100}
+ onChange={e => setQuery(e.target.value)}
+/&gt;</pre>
+        </details>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">03</span>
+            <h3>Select, Textarea, Checkbox, Radio</h3>
+        </div>
+        <p class="card-description">
+            A preference form using different input types.
+        </p>
+        <div id="demo3" class="demo"></div>
+        <details class="code">
+            <summary>VIEW REACT CODE</summary>
+            <pre>const [country, setCountry] = useState("South Korea");
+const [bio, setBio] = useState("");
+const [agree, setAgree] = useState(false);
+const [plan, setPlan] = useState("Free");</pre>
+        </details>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">04</span>
+            <h3>One Handler for All Fields</h3>
+        </div>
+        <p class="card-description">
+            One function updates several form fields using their names.
+        </p>
+        <div id="demo4" class="demo"></div>
+        <details class="code">
+            <summary>VIEW REACT CODE</summary>
+            <pre>function handleChange(e) {
+ const {name, value, type, checked} = e.target;
+
+ setForm(prev => ({
+   ...prev,
+   [name]: type === "checkbox" ? checked : value
+ }));
+}</pre>
+        </details>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">05</span>
+            <h3>Form Submission Status</h3>
+        </div>
+        <p class="card-description">
+            Login form with loading, success, and error status.
+        </p>
+        <div id="demo5" class="demo"></div>
+        <details class="code">
+            <summary>VIEW REACT CODE</summary>
+            <pre>e.preventDefault();
+setStatus("loading");
+
+// Check credentials and update status.</pre>
+        </details>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">06</span>
+            <h3>Register Form Validation</h3>
+        </div>
+        <p class="card-description">
+            Validate name, email format, and password length.
+        </p>
+        <div id="demo6" class="demo"></div>
+        <details class="code">
+            <summary>VIEW REACT CODE</summary>
+            <pre>if (!name.trim()) {
+ errors.name = "Name is required";
+}
+
+if (!emailPattern.test(email)) {
+ errors.email = "Invalid email";
+}
+
+if (password.length < 8) {
+ errors.password = "At least 8 characters";
+}</pre>
+        </details>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">07</span>
+            <h3>useRef: Focus and File Inputs</h3>
+        </div>
+        <p class="card-description">
+            Focus an input and inspect a selected file.
+        </p>
+        <div id="demo7" class="demo"></div>
+        <details class="code">
+            <summary>VIEW REACT CODE</summary>
+            <pre>const inputRef = useRef(null);
+
+inputRef.current.focus();
+inputRef.current.select();</pre>
+        </details>
+    </article>
+
+</div>
+
+<!-- PROFILE EDITOR -->
+<h2>Homework — Student Profile Editor</h2>
+<div class="section-description">
+    Create a profile with validation, live character count,
+    photo preview, skills, and profile preview.
+</div>
+
+<article class="card wide">
+    <div class="card-title">
+        <span class="number">HW</span>
+        <h3>Student Profile Editor</h3>
+    </div>
+    <div id="profile" class="demo"></div>
+    <details class="code">
+        <summary>VIEW REACT CODE</summary>
+        <pre>const [profile, setProfile] = useState({
+ name: "",
+ studentId: "",
+ major: "Computer Engineering",
+ year: "1",
+ bio: "",
+ skills: []
+});
+
+// Validate fields before showing the profile preview.</pre>
+    </details>
+</article>
+
+<!-- MULTISTEP -->
+<h2>Code Challenge — Multi-Step Registration</h2>
+<div class="section-description">
+    Personal information, account setup, preferences, and review.
+    Complete each step before continuing.
+</div>
+
+<article class="card wide">
+    <div class="card-title">
+        <span class="number">MS</span>
+        <h3>Multi-Step Registration Wizard</h3>
+    </div>
+    <div id="multistep" class="demo"></div>
+    <details class="code">
+        <summary>VIEW REACT CODE</summary>
+        <pre>const [step, setStep] = useState(1);
+
+function nextStep() {
+ const errors = validateStep(step, form);
+
+ if (Object.keys(errors).length === 0) {
+   setStep(current => current + 1);
+ }
+}</pre>
+    </details>
+</article>
+
+<!-- STUDY GUIDE -->
+<h2>Study Guide Practice</h2>
+<div class="section-description">
+    E1: Live character counter. E2: Contact form validation.
+    E3: Skills checklist with a maximum of three selections.
+</div>
+
+<div class="grid">
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">E1</span>
+            <h3>Live Character Counter</h3>
+        </div>
+        <p class="card-description">
+            Controlled textarea with a 200-character limit.
+        </p>
+        <div id="exercise1" class="demo"></div>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">E2</span>
+            <h3>Contact Form with Validation</h3>
+        </div>
+        <p class="card-description">
+            Validate name, email, and message before sending.
+        </p>
+        <div id="exercise2" class="demo"></div>
+    </article>
+
+    <article class="card">
+        <div class="card-title">
+            <span class="number">E3</span>
+            <h3>Skills Checklist with Counter</h3>
+        </div>
+        <p class="card-description">
+            Select up to three skills and track the total.
+        </p>
+        <div id="exercise3" class="demo"></div>
+    </article>
+
+</div>
+
+<!-- ACCESSIBILITY -->
+<h2>Accessibility in Forms</h2>
+<div class="section-description">
+    Link labels to inputs, mark invalid fields with aria-invalid,
+    and connect error messages with aria-describedby.
+</div>
+
+<article class="card wide">
+    <div class="card-title">
+        <span class="number">A11Y</span>
+        <h3>Accessible Form</h3>
+    </div>
+    <div id="accessibility" class="demo"></div>
+</article>
+
+<!-- FINAL CHALLENGE -->
+<h2>Practice Challenge — Course Evaluation Form</h2>
+<article class="card wide">
+    <div class="card-title">
+        <span class="number">FINAL</span>
+        <h3>Course Evaluation Form</h3>
+    </div>
+    <p class="card-description">
+        Give a course rating, choose topics, and leave a comment.
+        Submit to see your response summary.
+    </p>
+    <div id="evaluation" class="demo"></div>
+</article>
+
+<!-- KEY TAKEAWAYS -->
+<h2>Key Takeaways</h2>
+<div class="key-grid">
+    <div class="key-item"><strong>01</strong><br>Controlled Input<br><span class="muted">State updates with input changes.</span></div>
+    <div class="key-item"><strong>02</strong><br>One Handler<br><span class="muted">Use input names to update state.</span></div>
+    <div class="key-item"><strong>03</strong><br>useRef<br><span class="muted">Access DOM elements.</span></div>
+    <div class="key-item"><strong>04</strong><br>Validation<br><span class="muted">Check inputs before submission.</span></div>
+    <div class="key-item"><strong>05</strong><br>File Inputs<br><span class="muted">Read selected file information.</span></div>
+    <div class="key-item"><strong>06</strong><br>Accessibility<br><span class="muted">Labels and ARIA improve forms.</span></div>
+</div>
+
+</main>
+
+<footer>
+    <div class="container">
+        Amin · Web Programming · Week 13
+    </div>
+</footer>
+
+<!-- REACT SCRIPT -->
+<script type="text/babel">
+
+const { useState, useRef } = React;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/* 01 — Controlled vs Uncontrolled */
+
+function Demo1() {
+    const [value, setValue] = useState("");
+    const [readValue, setReadValue] = useState("");
+    const inputRef = useRef(null);
+
+    return <>
+        <label>Controlled input</label>
+        <input value={value}
+            onChange={e => setValue(e.target.value)}
+            placeholder="Type something..." />
+
+        <span className="muted">State: {value || "empty"}</span>
+
+        <label>Read-only controlled input</label>
+        <input value="Cannot edit this" readOnly />
+
+        <label>Uncontrolled input</label>
+        <input ref={inputRef} defaultValue="Edit me" />
+
+        <button onClick={() => setReadValue(inputRef.current.value)}>
+            Read from DOM
+        </button>
+
+        <span className="muted">DOM value: {readValue}</span>
+    </>;
+}
+
+/* 02 — Search Input */
+
+function Demo2() {
+    const [query, setQuery] = useState("");
+
+    return <>
+        <input
+            value={query}
+            maxLength="100"
+            onChange={e => setQuery(e.target.value)}
+            placeholder="Search..."
+        />
+
+        <span className="muted">
+            Searching for: {query || "nothing"}
+        </span>
+
+        <div className="counter">{query.length} / 100 characters</div>
+
+        <button className="secondary" onClick={() => setQuery("")}>
+            Clear
+        </button>
+    </>;
+}
+
+/* 03 — Preferences */
+
+function Demo3() {
+    const [country, setCountry] = useState("South Korea");
+    const [bio, setBio] = useState("");
+    const [agree, setAgree] = useState(false);
+    const [plan, setPlan] = useState("Free");
+
+    return <>
+        <label>Country</label>
+        <select value={country}
+            onChange={e => setCountry(e.target.value)}>
+            <option>South Korea</option>
+            <option>Uzbekistan</option>
+            <option>United States</option>
+        </select>
+
+        <label>Bio</label>
+        <textarea rows="2" value={bio}
+            onChange={e => setBio(e.target.value)}
+            placeholder="Write a bio..." />
+
+        <label>
+            <input type="checkbox" checked={agree}
+                onChange={e => setAgree(e.target.checked)} />
+            I agree to the terms
+        </label>
+
+        <div className="inline-options">
+            {["Free", "Pro"].map(item =>
+                <label key={item}>
+                    <input type="radio" name="plan"
+                        checked={plan === item}
+                        onChange={() => setPlan(item)} />
+                    {item}
+                </label>
+            )}
+        </div>
+
+        <pre className="output">{JSON.stringify({
+            country, bio, agree, plan
+        }, null, 2)}</pre>
+    </>;
+}
+
+/* 04 — One Handler */
+
+function Demo4() {
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        password: "",
+        role: "Student",
+        subscribe: false
+    });
+
+    function handleChange(e) {
+        const { name, value, type, checked } = e.target;
+
+        setForm(prev => ({
+            ...prev,
+            [name]: type === "checkbox" ? checked : value
+        }));
+    }
+
+    return <>
+        <input name="name" value={form.name}
+            onChange={handleChange} placeholder="Name" />
+
+        <input name="email" type="email" value={form.email}
+            onChange={handleChange} placeholder="Email" />
+
+        <input name="password" type="password" value={form.password}
+            onChange={handleChange} placeholder="Password" />
+
+        <select name="role" value={form.role} onChange={handleChange}>
+            <option>Student</option>
+            <option>Teacher</option>
+            <option>Developer</option>
+        </select>
+
+        <label>
+            <input type="checkbox" name="subscribe"
+                checked={form.subscribe} onChange={handleChange} />
+            Subscribe to newsletter
+        </label>
+
+        <pre className="output">{JSON.stringify(form, null, 2)}</pre>
+    </>;
+}
+
+/* 05 — Login Status */
+
+function Demo5() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [status, setStatus] = useState("idle");
+
+    function login(e) {
+        e.preventDefault();
+        setStatus("loading");
+
+        setTimeout(() => {
+            if (email === "student@gachon.ac.kr" &&
+                password === "react1234") {
+                setStatus("success");
+            } else {
+                setStatus("error");
+            }
+        }, 500);
+    }
+
+    return <>
+        <span className="muted">
+            Hint: student@gachon.ac.kr / react1234
+        </span>
+
+        <form onSubmit={login}>
+            <input type="email" value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="Email" required />
+
+            <input type="password" value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder="Password" required />
+
+            <button disabled={status === "loading"}>
+                {status === "loading" ? "Loading..." : "Log in"}
+            </button>
+        </form>
+
+        <span className={
+            status === "success" ? "success" :
+            status === "error" ? "error" : "muted"
+        }>
+            Status: {status}
+            {status === "success" && " — Login successful"}
+            {status === "error" && " — Invalid credentials"}
+        </span>
+    </>;
+}
+
+/* 06 — Validation */
+
+function Demo6() {
+    const [form, setForm] = useState({
+        name: "", email: "", password: ""
+    });
+    const [errors, setErrors] = useState({});
+    const [submitted, setSubmitted] = useState(false);
+
+    function change(e) {
+        setForm(prev => ({
+            ...prev,
+            [e.target.name]: e.target.value
+        }));
+        setErrors(prev => ({
+            ...prev,
+            [e.target.name]: ""
+        }));
+    }
+
+    function submit(e) {
+        e.preventDefault();
+        const newErrors = {};
+
+        if (!form.name.trim())
+            newErrors.name = "Name is required";
+
+        if (!emailPattern.test(form.email))
+            newErrors.email = "Invalid email";
+
+        if (form.password.length < 8)
+            newErrors.password = "At least 8 characters";
+
+        setErrors(newErrors);
+        setSubmitted(Object.keys(newErrors).length === 0);
+    }
+
+    if (submitted) {
+        return <>
+            <span className="success">Registration successful!</span>
+            <button onClick={() => {
+                setForm({name:"",email:"",password:""});
+                setSubmitted(false);
+            }}>Reset</button>
+        </>;
+    }
+
+    return <form onSubmit={submit} noValidate>
+        <input name="name" value={form.name}
+            onChange={change} placeholder="Name" />
+        {errors.name && <span className="error">{errors.name}</span>}
+
+        <input name="email" value={form.email}
+            onChange={change} placeholder="Email" />
+        {errors.email && <span className="error">{errors.email}</span>}
+
+        <input name="password" type="password"
+            value={form.password} onChange={change}
+            placeholder="Password" />
+        {errors.password && <span className="error">{errors.password}</span>}
+
+        <button>Register</button>
+    </form>;
+}
+
+/* 07 — useRef and File Input */
+
+function Demo7() {
+    const inputRef = useRef(null);
+    const [fileName, setFileName] = useState("no file chosen");
+
+    return <>
+        <input ref={inputRef} defaultValue="Select me" />
+
+        <button onClick={() => {
+            inputRef.current.focus();
+            inputRef.current.select();
+        }}>
+            Focus & Select
+        </button>
+
+        <label>Choose file</label>
+        <input type="file" onChange={e => {
+            const file = e.target.files[0];
+            setFileName(file ? file.name : "no file chosen");
+        }} />
+
+        <span className="muted">{fileName}</span>
+    </>;
+}
+
+/* HOMEWORK — Student Profile Editor */
+
+function ProfileEditor() {
+    const [form, setForm] = useState({
+        name: "",
+        studentId: "",
+        major: "Computer Engineering",
+        year: "1",
+        bio: "",
+        skills: []
+    });
+
+    const [photo, setPhoto] = useState("");
+    const [skill, setSkill] = useState("");
+    const [errors, setErrors] = useState({});
+    const [preview, setPreview] = useState(false);
+
+    const majors = [
+        "Computer Engineering",
+        "Software Engineering",
+        "Data Science",
+        "Artificial Intelligence"
+    ];
+
+    function change(e) {
+        setForm(prev => ({
+            ...prev,
+            [e.target.name]: e.target.value
+        }));
+    }
+
+    function addSkill(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            const newSkill = skill.trim();
+
+            if (newSkill && !form.skills.includes(newSkill)) {
+                setForm(prev => ({
+                    ...prev,
+                    skills: [...prev.skills, newSkill]
+                }));
+            }
+
+            setSkill("");
+        }
+    }
+
+    function submit(e) {
+        e.preventDefault();
+
+        const newErrors = {};
+
+        if (!form.name.trim())
+            newErrors.name = "Name is required";
+
+        if (!/^\d{10}$/.test(form.studentId))
+            newErrors.studentId = "Enter a 10-digit student ID";
+
+        if (!form.bio.trim())
+            newErrors.bio = "Bio is required";
+
+        setErrors(newErrors);
+
+        if (Object.keys(newErrors).length === 0) {
+            setPreview(true);
+        }
+    }
+
+    if (preview) {
+        return <div className="profile-preview">
+            {photo && <img className="profile-photo"
+                src={photo} alt="Profile" />}
+
+            <h3>{form.name}</h3>
+            <p>ID: {form.studentId}</p>
+            <p>{form.major} · Year {form.year}</p>
+            <p>{form.bio}</p>
+
+            {form.skills.map(skill =>
+                <span className="skill-tag" key={skill}>{skill}</span>
+            )}
+
+            <br /><br />
+            <button onClick={() => setPreview(false)}>Edit Profile</button>
+        </div>;
+    }
+
+    return <form onSubmit={submit}>
+        <label>Full Name</label>
+        <input name="name" value={form.name}
+            onChange={change} placeholder="Your full name" />
+        {errors.name && <span className="error">{errors.name}</span>}
+
+        <label>Student ID (10 digits)</label>
+        <input name="studentId" value={form.studentId}
+            maxLength="10" onChange={change}
+            placeholder="10-digit student ID" />
+        {errors.studentId && <span className="error">{errors.studentId}</span>}
+
+        <label>Major</label>
+        <select name="major" value={form.major} onChange={change}>
+            {majors.map(m => <option key={m}>{m}</option>)}
+        </select>
+
+        <label>Year</label>
+        <div className="inline-options">
+            {["1","2","3","4"].map(y =>
+                <label key={y}>
+                    <input type="radio" name="year" value={y}
+                        checked={form.year === y} onChange={change} />
+                    YEAR {y}
+                </label>
+            )}
+        </div>
+
+        <label>Short Bio</label>
+        <textarea name="bio" rows="3" maxLength="200"
+            value={form.bio} onChange={change}
+            placeholder="Write about yourself..." />
+        <div className="counter">{form.bio.length} / 200</div>
+        {errors.bio && <span className="error">{errors.bio}</span>}
+
+        <label>Profile Photo</label>
+        <input type="file" accept="image/*"
+            onChange={e => {
+                const file = e.target.files[0];
+                if (file) setPhoto(URL.createObjectURL(file));
+            }} />
+
+        {photo && <img className="profile-photo" src={photo} alt="Preview" />}
+
+        <label>Skills — Press Enter to add</label>
+        <input value={skill} onChange={e => setSkill(e.target.value)}
+            onKeyDown={addSkill} placeholder="Example: React" />
+
+        <div>
+            {form.skills.map(s =>
+                <span className="skill-tag" key={s}>
+                    {s}
+                    <button type="button" onClick={() =>
+                        setForm(p => ({
+                            ...p,
+                            skills: p.skills.filter(x => x !== s)
+                        }))
+                    }>×</button>
+                </span>
+            )}
+        </div>
+
+        <button>Save Profile</button>
+    </form>;
+}
+
+/* MULTI-STEP REGISTRATION */
+
+function MultiStep() {
+    const [step, setStep] = useState(1);
+    const [done, setDone] = useState(false);
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        username: "",
+        password: "",
+        confirm: "",
+        role: "Student",
+        subscribe: false
+    });
+
+    function update(name, value) {
+        setForm(prev => ({...prev, [name]: value}));
+    }
+
+    function validate() {
+        const errors = {};
+
+        if (step === 1) {
+            if (form.name.trim().length < 2)
+                errors.name = "Enter your name";
+
+            if (!emailPattern.test(form.email))
+                errors.email = "Invalid email";
+        }
+
+        if (step === 2) {
+            if (form.username.length < 3)
+                errors.username = "At least 3 characters";
+
+            if (form.password.length < 8)
+                errors.password = "At least 8 characters";
+
+            if (form.confirm !== form.password)
+                errors.confirm = "Passwords do not match";
+        }
+
+        return errors;
+    }
+
+    const errors = validate();
+
+    if (done) {
+        return <>
+            <span className="success">Registration submitted!</span>
+            <pre className="output">
+                {JSON.stringify({
+                    ...form,
+                    password: "********",
+                    confirm: undefined
+                }, null, 2)}
+            </pre>
+            <button onClick={() => {
+                setStep(1);
+                setDone(false);
+            }}>Start Again</button>
+        </>;
+    }
+
+    return <>
+        <div className="step-bars">
+            {[1,2,3].map(n =>
+                <span key={n} className={step >= n ? "active" : ""}></span>
+            )}
+        </div>
+
+        <span className="muted">Step {step} of 3</span>
+
+        {step === 1 && <>
+            <label>Name</label>
+            <input value={form.name}
+                onChange={e => update("name", e.target.value)} />
+            {errors.name && <span className="error">{errors.name}</span>}
+
+            <label>Email</label>
+            <input type="email" value={form.email}
+                onChange={e => update("email", e.target.value)} />
+            {errors.email && <span className="error">{errors.email}</span>}
+        </>}
+
+        {step === 2 && <>
+            <label>Username</label>
+            <input value={form.username}
+                onChange={e => update("username", e.target.value)} />
+            {errors.username && <span className="error">{errors.username}</span>}
+
+            <label>Password</label>
+            <input type="password" value={form.password}
+                onChange={e => update("password", e.target.value)} />
+            {errors.password && <span className="error">{errors.password}</span>}
+
+            <label>Confirm Password</label>
+            <input type="password" value={form.confirm}
+                onChange={e => update("confirm", e.target.value)} />
+            {errors.confirm && <span className="error">{errors.confirm}</span>}
+        </>}
+
+        {step === 3 && <>
+            <label>Choose Role</label>
+            <select value={form.role}
+                onChange={e => update("role", e.target.value)}>
+                <option>Student</option>
+                <option>Teacher</option>
+                <option>Developer</option>
+            </select>
+
+            <label>
+                <input type="checkbox" checked={form.subscribe}
+                    onChange={e => update("subscribe", e.target.checked)} />
+                Subscribe to newsletter
+            </label>
+
+            <pre className="output">
+                {JSON.stringify({
+                    ...form,
+                    password: "********",
+                    confirm: undefined
+                }, null, 2)}
+            </pre>
+        </>}
+
+        <div className="inline-options">
+            {step > 1 && <button className="secondary"
+                onClick={() => setStep(s => s - 1)}>Back</button>}
+
+            {step < 3
+                ? <button disabled={Object.keys(errors).length > 0}
+                    onClick={() => setStep(s => s + 1)}>Next</button>
+                : <button onClick={() => setDone(true)}>Submit</button>
+            }
+        </div>
+    </>;
+}
+
+/* E1 — Bio Counter */
+
+function Exercise1() {
+    const [bio, setBio] = useState("");
+
+    return <>
+        <textarea rows="3" maxLength="200"
+            value={bio} onChange={e => setBio(e.target.value)}
+            placeholder="Write bio..." />
+
+        <div className="counter">{bio.length} / 200</div>
+
+        <button className="secondary" onClick={() => setBio("")}>
+            Clear
+        </button>
+    </>;
+}
+
+/* E2 — Contact Form */
+
+function Exercise2() {
+    const [form, setForm] = useState({
+        name: "", email: "", message: ""
+    });
+    const [errors, setErrors] = useState({});
+    const [sent, setSent] = useState(false);
+
+    function submit(e) {
+        e.preventDefault();
+
+        const newErrors = {};
+
+        if (!form.name.trim())
+            newErrors.name = "Name is required";
+
+        if (!emailPattern.test(form.email))
+            newErrors.email = "Enter a valid email";
+
+        if (!form.message.trim())
+            newErrors.message = "Message is required";
+
+        setErrors(newErrors);
+
+        if (Object.keys(newErrors).length === 0) {
+            setSent(true);
+        }
+    }
+
+    function change(e) {
+        setForm(prev => ({
+            ...prev,
+            [e.target.name]: e.target.value
+        }));
+        setSent(false);
+    }
+
+    return <>
+        {sent && <span className="success">Message sent successfully!</span>}
+
+        <form onSubmit={submit}>
+            <input name="name" value={form.name}
+                onChange={change} placeholder="Name" />
+            {errors.name && <span className="error">{errors.name}</span>}
+
+            <input name="email" value={form.email}
+                onChange={change} placeholder="Email" />
+            {errors.email && <span className="error">{errors.email}</span>}
+
+            <textarea name="message" rows="3"
+                value={form.message} onChange={change}
+                placeholder="Message" />
+            {errors.message && <span className="error">{errors.message}</span>}
+
+            <button style={{width:"100%"}}>Send</button>
+        </form>
+    </>;
+}
+
+/* E3 — Skills Checklist */
+
+function Exercise3() {
+    const skills = [
+        "HTML", "CSS", "JavaScript", "React", "Node.js", "Python"
+    ];
+
+    const [selected, setSelected] = useState([]);
+
+    function toggle(skill, checked) {
+        if (checked) {
+            if (selected.length < 3) {
+                setSelected(prev => [...prev, skill]);
+            }
+        } else {
+            setSelected(prev => prev.filter(s => s !== skill));
+        }
+    }
+
+    return <>
+        <span className="muted">
+            Selected: {selected.length} / 3
+        </span>
+
+        {skills.map(skill =>
+            <label key={skill}>
+                <input type="checkbox"
+                    checked={selected.includes(skill)}
+                    disabled={!selected.includes(skill) && selected.length === 3}
+                    onChange={e => toggle(skill, e.target.checked)} />
+                {skill}
+            </label>
+        )}
+
+        <button className="secondary"
+            onClick={() => setSelected([])}>Clear</button>
+    </>;
+}
+
+/* ACCESSIBILITY */
+
+function Accessibility() {
+    const [email, setEmail] = useState("");
+    const [touched, setTouched] = useState(false);
+
+    const error = touched && !emailPattern.test(email)
+        ? "Please enter a valid email address"
+        : "";
+
+    return <form noValidate onSubmit={e => {
+        e.preventDefault();
+        setTouched(true);
+    }}>
+        <label htmlFor="accessible-email">Email (required)</label>
+
+        <input
+            id="accessible-email"
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            onBlur={() => setTouched(true)}
+            aria-required="true"
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? "email-error" : undefined}
+        />
+
+        {error && <span className="error" id="email-error" role="alert">
+            {error}
+        </span>}
+
+        <button>Submit</button>
+        <span className="muted">
+            Try using the Tab key to navigate this form.
+        </span>
+    </form>;
+}
+
+/* FINAL — Course Evaluation */
+
+function Evaluation() {
+    const [form, setForm] = useState({
+        course: "Web Programming",
+        rating: "5",
+        topics: [],
+        comment: ""
+    });
+
+    const [submitted, setSubmitted] = useState(false);
+
+    const topics = [
+        "React Forms",
+        "useState",
+        "useRef",
+        "Validation",
+        "Accessibility"
+    ];
+
+    function toggle(topic, checked) {
+        setForm(prev => ({
+            ...prev,
+            topics: checked
+                ? [...prev.topics, topic]
+                : prev.topics.filter(t => t !== topic)
+        }));
+    }
+
+    if (submitted) {
+        return <>
+            <span className="success">Thank you for your feedback!</span>
+            <pre className="output">
+                {JSON.stringify(form, null, 2)}
+            </pre>
+            <button onClick={() => setSubmitted(false)}>Edit Response</button>
+        </>;
+    }
+
+    return <form onSubmit={e => {
+        e.preventDefault();
+        setSubmitted(true);
+    }}>
+        <label>Course</label>
+        <select value={form.course}
+            onChange={e => setForm(p => ({
+                ...p, course: e.target.value
+            }))}>
+            <option>Web Programming</option>
+            <option>Computer Science</option>
+            <option>College English</option>
+        </select>
+
+        <label>Overall Rating</label>
+        <div className="inline-options">
+            {["1","2","3","4","5"].map(n =>
+                <label key={n}>
+                    <input type="radio" name="rating"
+                        checked={form.rating === n}
+                        onChange={() => setForm(p => ({
+                            ...p, rating: n
+                        }))} />
+                    {n}
+                </label>
+            )}
+        </div>
+
+        <label>Topics Covered</label>
+        {topics.map(topic =>
+            <label key={topic}>
+                <input type="checkbox"
+                    checked={form.topics.includes(topic)}
+                    onChange={e => toggle(topic, e.target.checked)} />
+                {topic}
+            </label>
+        )}
+
+        <label>Additional Comments</label>
+        <textarea rows="3" maxLength="300"
+            value={form.comment}
+            onChange={e => setForm(p => ({
+                ...p, comment: e.target.value
+            }))}
+            placeholder="Your feedback..." />
+
+        <div className="counter">{form.comment.length} / 300</div>
+
+        <button>Submit Evaluation</button>
+    </form>;
+}
+
+/* MOUNT ALL SEPARATE COMPONENTS */
+
+const components = [
+    ["demo1", Demo1],
+    ["demo2", Demo2],
+    ["demo3", Demo3],
+    ["demo4", Demo4],
+    ["demo5", Demo5],
+    ["demo6", Demo6],
+    ["demo7", Demo7],
+    ["profile", ProfileEditor],
+    ["multistep", MultiStep],
+    ["exercise1", Exercise1],
+    ["exercise2", Exercise2],
+    ["exercise3", Exercise3],
+    ["accessibility", Accessibility],
+    ["evaluation", Evaluation]
+];
+
+components.forEach(([id, Component]) => {
+    const root = ReactDOM.createRoot(document.getElementById(id));
+    root.render(<Component />);
+});
+
+</script>
+</body>
+</html>
