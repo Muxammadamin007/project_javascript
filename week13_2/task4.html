@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio Field | Week 13</title>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --dark: #172033;
+      --muted: #718096;
+      --border: #e5eaf2;
+      --background: #f5f7fb;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: auto;
+      padding: 28px 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .home-link {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .project-nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .project-nav a {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .project-nav a:hover,
+    .project-nav a.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .badge {
+      background: #eaf1ff;
+      color: var(--primary);
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: 0 12px 35px rgba(31, 48, 82, 0.05);
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      letter-spacing: -1.5px;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+      max-width: 580px;
+    }
+
+    .hero-icon {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 22px;
+      font-size: 34px;
+    }
+
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .panel,
+    .preview-panel {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px;
+      background: #fff;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .panel-num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 17px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .counter {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .counter.over {
+      color: #dc2626;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      background: #fbfcfe;
+      color: var(--dark);
+      font-size: 14px;
+      line-height: 1.7;
+      transition: 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+    }
+
+    textarea::placeholder {
+      color: #a4afbf;
+    }
+
+    .counter-track {
+      height: 7px;
+      width: 100%;
+      background: #edf0f5;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 17px;
+    }
+
+    .counter-track span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      border-radius: 20px;
+      transition: width 0.2s ease;
+    }
+
+    .counter-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .button-row {
+      margin-top: 25px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 19px;
+      background: var(--primary);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      background: #dce3ee;
+      color: #9aa5b5;
+      cursor: not-allowed;
+    }
+
+    .preview-panel {
+      background: #f9fbff;
+    }
+
+    .mini-preview {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 25px;
+      background: white;
+      min-height: 275px;
+    }
+
+    .mini-avatar {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 16px;
+      font-size: 23px;
+      margin-bottom: 17px;
+    }
+
+    .profile-label {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 9px;
+    }
+
+    .mini-preview h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .bio-line,
+    .mini-placeholder {
+      color: #657187;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .mini-placeholder {
+      color: #a4afbf;
+      font-style: italic;
+    }
+
+    .bio-count-line {
+      border-top: 1px solid var(--border);
+      margin-top: 22px;
+      padding-top: 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .bio-count-line strong {
+      color: var(--primary);
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 25px 10px 10px;
+      color: #9aa5b5;
+      font-size: 11px;
+    }
+
+    @media (max-width: 850px) {
+      .editor-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 18px 13px;
+      }
+
+      .card {
+        padding: 22px 16px;
+        border-radius: 15px;
+      }
+
+      .hero {
+        align-items: flex-start;
+      }
+
+      .hero-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 23px;
+        border-radius: 14px;
+      }
+
+      .project-nav {
+        order: 3;
+        width: 100%;
+      }
+
+      .project-nav a {
+        padding: 8px;
+      }
+
+      .panel,
+      .preview-panel {
+        padding: 18px;
+      }
+
+      .label-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+    const LIMIT = 200;
+
+    function App() {
+      const [bio, setBio] = useState("");
+
+      function handleChange(event) {
+        setBio(event.target.value);
+      }
+
+      function clearBio() {
+        setBio("");
+      }
+
+      const remaining = LIMIT - bio.length;
+      const progress = (bio.length / LIMIT) * 100;
+      const counterClass = "counter" + (remaining === 0 ? " over" : "");
+
+      return (
+        <div className="page">
+          <header className="topbar">
+            <a className="home-link" href="../../index.html">
+              ← Coursework home
+            </a>
+
+            <nav className="project-nav" aria-label="Week 13 projects">
+              <a href="./task1.html">Profile Editor</a>
+              <a href="./task2.html">Multi-Step</a>
+              <a href="./task3.html">Feedback</a>
+              <a href="./task4.html">Bio Field</a>
+              <a href="./task5.html">Contact</a>
+              <a className="active" href="./task6.html">Skills</a>
+            </nav>
+
+            <span className="badge">Week 13 · Part 1</span>
+          </header>
+
+          <main className="card">
+            <header className="hero">
+              <div>
+                <p className="kicker">Controlled textarea · live counter</p>
+                <h1>About <span>Me</span></h1>
+                <p className="subtitle">
+                  Write a short introduction about yourself. The counter updates
+                  while you type, and the preview mirrors your text instantly.
+                </p>
+              </div>
+
+              <div className="hero-icon" aria-hidden="true">✎</div>
+            </header>
+
+            <div className="editor-layout">
+              <section className="panel form-panel" aria-labelledby="bio-title">
+                <div className="panel-heading">
+                  <span className="panel-num">04</span>
+                  <h2 id="bio-title">Your Bio</h2>
+                </div>
+
+                <div className="label-row">
+                  <label htmlFor="bio">Introduction</label>
+                  <span className={counterClass}>
+                    {bio.length} / {LIMIT} characters
+                  </span>
+                </div>
+
+                <textarea
+                  id="bio"
+                  name="bio"
+                  rows="8"
+                  maxLength={LIMIT}
+                  value={bio}
+                  onChange={handleChange}
+                  placeholder="Tell us something about yourself..."
+                  aria-describedby="bio-remaining"
+                />
+
+                <div className="counter-track" aria-hidden="true">
+                  <span style={{ width: progress + "%" }}></span>
+                </div>
+
+                <p className="counter-note" id="bio-remaining" aria-live="polite">
+                  {remaining === 0
+                    ? "Character limit reached"
+                    : `${remaining} characters remaining`}
+                </p>
+
+                <div className="button-row">
+                  <button
+                    type="button"
+                    onClick={clearBio}
+                    disabled={bio.length === 0}
+                  >
+                    Clear Bio
+                  </button>
+                </div>
+              </section>
+
+              <aside className="preview-panel" aria-live="polite">
+                <div className="panel-heading">
+                  <span className="panel-num">02</span>
+                  <h2>Live Preview</h2>
+                </div>
+
+                <article className="mini-preview">
+                  <div className="mini-avatar" aria-hidden="true">✦</div>
+                  <p className="profile-label">Student Profile</p>
+                  <h3>Your bio</h3>
+
+                  {bio ? (
+                    <p className="bio-line">{bio}</p>
+                  ) : (
+                    <p className="mini-placeholder">
+                      Your introduction will appear here as you type.
+                    </p>
+                  )}
+
+                  <p className="bio-count-line">
+                    Bio length: <strong>{bio.length} / {LIMIT}</strong>
+                  </p>
+                </article>
+              </aside>
+            </div>
+          </main>
+          <footer className="footer-note">
+            Web Programming · K0126_002 · Week 13 · Part 1
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+
+</html>

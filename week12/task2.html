@@ -4,1166 +4,494 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 12 | React State Lab</title>
+<meta name="theme-color" content="#10100f">
+<title>Week 12 — React State Lab</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
 <style>
-
 :root {
-  --bg: #080d19;
-  --card: #111a2b;
-  --card2: #162238;
-  --border: #263650;
-  --blue: #4389ff;
-  --red: #ff5b70;
-  --text: #f1f5ff;
-  --muted: #8b9bb5;
-  --green: #37d6a0;
+  --bg:#10100f;
+  --surface:#191918;
+  --surface2:#222220;
+  --line:#34332f;
+  --text:#f4f0e8;
+  --muted:#99958b;
+  --accent:#ff7547;
+  --soft:rgba(255,117,71,.12);
+  --green:#9ed6a4;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,117,71,.09),transparent 45%),var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  padding:30px 18px 60px;
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  line-height: 1.6;
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1050px;margin:auto}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);padding:12px 0 24px;margin-bottom:45px;
 }
-
-.container {
-  width: min(1100px, 92%);
-  margin: auto;
+.logo{font-size:14px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.header-note{font:11px "DM Mono",monospace;color:var(--muted)}
+.hero{margin-bottom:35px}
+.eyebrow{font:11px "DM Mono",monospace;color:var(--accent);letter-spacing:2px;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-3px;max-width:700px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);margin-top:15px;max-width:580px;line-height:1.7;font-size:14px}
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;margin:30px 0;
 }
-
-header {
-  border-bottom: 1px solid var(--border);
-  background: rgba(8,13,25,.95);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+.tab{
+  background:var(--surface);border:1px solid var(--line);color:var(--muted);
+  padding:10px 14px;border-radius:9px;font-size:12px;transition:.2s;
 }
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 19px 0;
+.tab:hover,.tab.active{background:var(--accent);border-color:var(--accent);color:#17110e}
+.panel{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:clamp(20px,4vw,38px);
+  min-height:420px;
 }
-
-.logo {
-  font-size: 18px;
-  font-weight: 800;
+.panel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.number{font:11px "DM Mono",monospace;color:var(--accent)}
+.status{font:10px "DM Mono",monospace;color:var(--green)}
+h2{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;margin-bottom:9px}
+.subtitle{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:28px;max-width:650px}
+h3{font-size:16px;margin:22px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.box{
+  padding:20px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:14px;min-width:0;
 }
-
-.logo span { color: var(--blue); }
-
-nav {
-  display: flex;
-  gap: 24px;
+.box-label{font:10px "DM Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.big-number{font-size:58px;font-weight:800;letter-spacing:-3px;margin:12px 0 18px}
+button.action{
+  background:var(--surface2);color:var(--text);border:1px solid var(--line);
+  padding:11px 16px;border-radius:9px;font-size:12px;font-weight:700;
+  transition:.2s;
 }
-
-nav a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 13px;
-  transition: .2s;
+button.action:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#17110e}
+button.primary:hover{background:#ff906c;color:#17110e}
+button:disabled{opacity:.35;cursor:not-allowed}
+.button-row{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
+.field{margin-bottom:17px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+input:not([type=checkbox]),textarea{
+  width:100%;padding:12px 13px;background:#121211;color:var(--text);
+  border:1px solid var(--line);border-radius:9px;outline:none;font-size:13px;
 }
-
-nav a:hover { color: var(--blue); }
-
-.hero {
-  padding: 85px 0 55px;
+input:focus,textarea:focus{border-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+textarea{resize:vertical}
+.output{
+  background:#121211;border:1px solid var(--line);border-radius:12px;
+  padding:17px;line-height:1.8;font-size:13px;overflow-wrap:anywhere;
 }
-
-.tag {
-  display: inline-block;
-  background: rgba(67,137,255,.12);
-  color: #75a9ff;
-  border: 1px solid rgba(67,137,255,.3);
-  padding: 7px 14px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 22px;
+.mono{font:12px/1.8 "DM Mono",monospace;white-space:pre-wrap}
+.hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:17px}
+.success{color:var(--green)}
+.list{list-style:none;margin-top:15px}
+.list li{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px 14px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:9px;margin-bottom:8px;font-size:13px;
 }
-
-.hero h1 {
-  font-size: clamp(35px, 6vw, 58px);
-  line-height: 1.12;
-  letter-spacing: -2px;
-  margin-bottom: 20px;
-}
-
-.hero h1 span {
-  background: linear-gradient(90deg, #4389ff, #a477ff);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  color: var(--muted);
-  max-width: 650px;
-  font-size: 15px;
-}
-
-.student {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.student strong { color: white; }
-
-.section-title {
-  margin: 50px 0 22px;
-}
-
-.section-title small {
-  color: var(--blue);
-  font-weight: 700;
-  letter-spacing: 2px;
-  font-size: 11px;
-  text-transform: uppercase;
-}
-
-.section-title h2 {
-  font-size: 27px;
-  margin-top: 6px;
-}
-
-.section-title p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 5px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 25px;
-  transition: .25s;
-  min-width: 0;
-}
-
-.card:hover {
-  border-color: var(--blue);
-  transform: translateY(-3px);
-}
-
-.number {
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
-
-.card h3 {
-  font-size: 19px;
-  margin-bottom: 9px;
-}
-
-.description {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-.demo {
-  background: #0b1322;
-  border: 1px solid var(--border);
-  padding: 22px;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.count {
-  font-size: 42px;
-  font-weight: 800;
-  margin-bottom: 15px;
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  border-radius: 8px;
-  padding: 10px 16px;
-  background: var(--blue);
-  color: white;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 12px;
-  transition: .2s;
-  margin: 3px;
-}
-
-button:hover {
-  filter: brightness(1.15);
-  transform: translateY(-1px);
-}
-
-button.secondary {
-  background: var(--card2);
-  border: 1px solid var(--border);
-}
-
-button.danger { background: #e84d65; }
-
-button.success { background: #159d77; }
-
-input, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 5px 0;
-  background: #0b1322;
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 8px;
-  outline: none;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-input:focus, textarea:focus {
-  border-color: var(--blue);
-}
-
-.result {
-  color: var(--green);
-  font-size: 13px;
-  margin-top: 13px;
-  overflow-wrap: anywhere;
-}
-
-.list {
-  list-style: none;
-  text-align: left;
-  margin-top: 15px;
-}
-
-.list li {
-  padding: 9px;
-  background: var(--card2);
-  border-radius: 7px;
-  margin-top: 6px;
-  font-size: 13px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.list li button {
-  padding: 5px 9px;
-  margin: 0;
-}
-
-.code {
-  background: #080d18;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 13px;
-  color: #9dc3ff;
-  font-family: Consolas, monospace;
-  font-size: 11px;
-  text-align: left;
-  margin-top: 16px;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.full { grid-column: 1 / -1; }
-
-.history {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 14px;
-}
-
-.history span {
-  background: var(--card2);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-.quiz-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 22px;
-  margin-bottom: 15px;
-}
-
-.quiz-card h3 {
-  font-size: 15px;
-  margin-bottom: 15px;
-}
-
-.option {
-  display: block;
-  background: #0b1322;
-  border: 1px solid var(--border);
-  padding: 12px;
-  border-radius: 8px;
-  margin: 8px 0;
-  font-size: 13px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.option:hover {
-  border-color: var(--blue);
-}
-
-.option input {
-  width: auto;
-  margin-right: 9px;
-  accent-color: var(--blue);
-}
-
-.feedback {
-  font-size: 12px;
-  margin-top: 12px;
-  font-weight: 700;
-}
-
-footer {
-  margin-top: 80px;
-  border-top: 1px solid var(--border);
-  padding: 30px 0;
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-}
-
-@media(max-width:700px) {
-  .grid { grid-template-columns: 1fr; }
-  .full { grid-column: auto; }
-  nav { gap: 10px; }
-  nav a { font-size: 11px; }
-  .hero { padding-top: 55px; }
-  .card { padding: 19px; }
-}
-
-@media(max-width:430px) {
-  .nav { align-items: flex-start; }
-  nav { flex-wrap: wrap; justify-content: flex-end; }
+.done{text-decoration:line-through;color:var(--muted)}
+.inline-check{display:flex;align-items:center;gap:9px}
+.inline-check label{margin:0}
+.fruit{color:var(--text);text-transform:capitalize}
+footer{padding-top:25px;margin-top:30px;border-top:1px solid var(--line);color:var(--muted);font:10px "DM Mono",monospace;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:650px){
+  body{padding:18px 12px 40px}
+  header{margin-bottom:32px}
+  .grid{grid-template-columns:1fr}
+  .hero h1{letter-spacing:-2px}
+  .panel{padding:19px}
+  .header-note{display:none}
+  .big-number{font-size:48px}
 }
 </style>
 </head>
 
 <body>
+<div id="root"></div>
 
-<header>
-  <div class="container nav">
-    <div class="logo">M. <span>PORTFOLIO</span></div>
-    <nav>
-      <a href="#lecture">Lecture</a>
-      <a href="#practice">Practice</a>
-      <a href="#quiz">Quiz</a>
-    </nav>
-  </div>
-</header>
+<script type="text/babel">
+const {useState,useRef} = React;
 
-<main class="container">
+const FRUITS = ["apple","banana","cherry","grape","kiwi","mango","orange","peach","pear","strawberry"];
 
-<section class="hero">
-  <div class="tag">WEB PROGRAMMING · WEEK 12</div>
-  <h1>React State &<br><span>useState Lab.</span></h1>
-  <p>
-    Explore React state management through interactive exercises.
-    Learn how state works, how to update objects and arrays,
-    and how components communicate with each other.
-  </p>
-  <div class="student">
-    <div>STUDENT <strong>Mukhammadamin Khakimov</strong></div>
-    <div>COURSE <strong>K0126002</strong></div>
-    <div>TOPIC <strong>React State</strong></div>
-  </div>
-</section>
+function App(){
+  const [active,setActive] = useState(1);
 
-<section id="lecture">
-  <div class="section-title">
-    <small>01 / Lecture demonstrations</small>
-    <h2>State Fundamentals</h2>
-    <p>Seven interactive examples from the lecture.</p>
-  </div>
+  const tasks = [
+    "Counter Bug",
+    "Counter State",
+    "User Form",
+    "Profile Form",
+    "Todo List",
+    "Search Page",
+    "Counter History"
+  ];
 
-  <div class="grid">
+  return (
+    <div className="app">
+      <header>
+        <div className="logo">MK<span>.</span> STATE LAB</div>
+        <div className="header-note">WEB PROGRAMMING / WEEK 12</div>
+      </header>
 
-    <!-- 01 -->
-    <div class="card">
-      <div class="number">EXAMPLE 01</div>
-      <h3>Plain Variable</h3>
-      <p class="description">
-        A normal JavaScript variable does not trigger a UI update.
-      </p>
-      <div class="demo">
-        <div class="count" id="plainCount">0</div>
-        <button onclick="plainIncrement()">+1 Plain Variable</button>
-        <p class="result" id="plainLog">Clicks: 0</p>
-        <p class="description">The displayed count stays at zero.</p>
-      </div>
-      <div class="code">let count = 0;
-count = count + 1;
-    </div>
+      <section className="hero">
+        <div className="eyebrow">REACT FUNDAMENTALS · 2026</div>
+        <h1>Think in <span>State.</span><br/>Build with React.</h1>
+        <p>Seven interactive demonstrations exploring React state, forms, arrays, callbacks and references.</p>
+      </section>
 
-    <!-- 02 -->
-    <div class="card">
-      <div class="number">EXAMPLE 02</div>
-      <h3>Counter & Functional Updates</h3>
-      <p class="description">
-        Practice incrementing, decrementing and resetting a counter.
-      </p>
-      <div class="demo">
-        <div class="count" id="counter">0</div>
-        <button class="danger" onclick="changeCounter(-1)">−1</button>
-        <button onclick="changeCounter(1)">+1</button>
-        <button class="secondary" onclick="resetCounter()">Reset</button>
-      </div>
-      <div class="code">setCount(prev => prev + 1);
-setCount(prev => prev - 1);
-setCount(0);</div>
-    </div>
+      <nav className="tabs">
+        {tasks.map((task,i)=>(
+          <button key={i} className={`tab ${active===i+1?"active":""}`} onClick={()=>setActive(i+1)}>
+            0{i+1} / {task}
+          </button>
+        ))}
+      </nav>
 
-    <!-- 03 -->
-    <div class="card">
-      <div class="number">EXAMPLE 03</div>
-      <h3>Multiple State Variables</h3>
-      <p class="description">
-        Independent fields can maintain their own values.
-      </p>
-      <div class="demo">
-        <input id="name" placeholder="Your name">
-        <input id="email" type="email" placeholder="Your email">
-        <input id="age" type="number" placeholder="Your age">
-        <button onclick="submitProfile()">Submit Profile</button>
-        <div class="result" id="profileResult"></div>
-      </div>
-      <div class="code">const [name, setName] = useState('');
-const [email, setEmail] = useState('');
-const [age, setAge] = useState('');</div>
-    </div>
-
-    <!-- 04 -->
-    <div class="card">
-      <div class="number">EXAMPLE 04</div>
-      <h3>Object State</h3>
-      <p class="description">
-        Update individual properties inside an object.
-      </p>
-      <div class="demo">
-        <input id="objName" placeholder="Name">
-        <input id="objEmail" placeholder="Email">
-        <input id="objBio" placeholder="Short bio">
-        <button onclick="updateObject()">Update Profile</button>
-        <div class="result" id="objectResult">No profile yet.</div>
-      </div>
-      <div class="code">setUser(prev => ({
-  ...prev,
-  name: newName
-}));</div>
-    </div>
-
-    <!-- 05 -->
-    <div class="card">
-      <div class="number">EXAMPLE 05</div>
-      <h3>Array State / To-do List</h3>
-      <p class="description">
-        Add, complete and remove tasks from an array.
-      </p>
-      <div class="demo">
-        <input id="todoInput" placeholder="Write a new task..."
-          onkeydown="if(event.key==='Enter') addTodo()">
-        <button onclick="addTodo()">+ Add Task</button>
-        <ul class="list" id="todoList">
-          <li>No tasks yet.</li>
-        </ul>
-      </div>
-      <div class="code">setTodos(prev => [...prev, newTodo]);
-setTodos(prev =>
-  prev.filter(todo => todo.id !== id)
-);</div>
-    </div>
-
-    <!-- 06 -->
-    <div class="card">
-      <div class="number">EXAMPLE 06</div>
-      <h3>Lifting State Up</h3>
-      <p class="description">
-        A shared parent manages the search query.
-      </p>
-      <div class="demo">
-        <input id="searchInput" placeholder="Search fruit..."
-          oninput="searchFruit()">
-        <div class="result" id="fruitCount">14 results</div>
-        <ul class="list" id="fruitList"></ul>
-      </div>
-      <div class="code">function SearchPage() {
-  const [query, setQuery] = useState('');
-  return <ResultList query={query} />;
-}</div>
-    </div>
-
-    <!-- 07 -->
-    <div class="card full">
-      <div class="number">EXAMPLE 07 · CHALLENGE</div>
-      <h3>Counter With History</h3>
-      <p class="description">
-        Manage a counter, record the last five values and undo previous updates.
-      </p>
-      <div class="demo">
-        <div class="count" id="historyCount">0</div>
-        <button class="danger" onclick="historyChange(-1)">−1</button>
-        <button onclick="historyChange(1)">+1</button>
-        <button class="secondary" onclick="historyReset()">Reset</button>
-        <button class="success" onclick="historyUndo()">Undo</button>
-        <p class="result">HISTORY · LAST FIVE VALUES</p>
-        <div class="history" id="historyList">
-          <span>0</span>
+      <main className="panel">
+        <div className="panel-top">
+          <span className="number">TASK 0{active} / 07</span>
+          <span className="status">● INTERACTIVE DEMO</span>
         </div>
-      </div>
-      <div class="code">const [state, setState] = useState({
-  count: 0,
-  history: [0]
-});
+        {active===1 && <CounterBug/>}
+        {active===2 && <CounterState/>}
+        {active===3 && <UserForm/>}
+        {active===4 && <ProfileForm/>}
+        {active===5 && <TodoList/>}
+        {active===6 && <SearchPage/>}
+        {active===7 && <CounterHistory/>}
+      </main>
 
-setState(prev => {
-  const count = prev.count + 1;
-  return {
-    count,
-    history: [...prev.history, count].slice(-5)
-  };
-});</div>
+      <footer>
+        <span>WEB PROGRAMMING · K0126_002</span>
+        <span>WEEK 12 · REACT STATE</span>
+      </footer>
     </div>
-
-  </div>
-</section>
-
-<section id="practice">
-  <div class="section-title">
-    <small>02 / Practice exercises</small>
-    <h2>Hands-on Practice</h2>
-    <p>Four additional interactive exercises.</p>
-  </div>
-
-  <div class="grid">
-
-    <!-- E1 -->
-    <div class="card">
-      <div class="number">EXERCISE 01</div>
-      <h3>Show & Hide Details</h3>
-      <p class="description">Toggle content using a boolean value.</p>
-      <div class="demo">
-        <button onclick="toggleDetails()" id="toggleButton">Show Details</button>
-        <p class="result" id="details" hidden>
-          React state enables dynamic and interactive user interfaces.
-        </p>
-      </div>
-      <div class="code">const [visible, setVisible] = useState(false);
-setVisible(prev => !prev);</div>
-    </div>
-
-    <!-- E2 -->
-    <div class="card">
-      <div class="number">EXERCISE 02</div>
-      <h3>Add & Remove Tasks</h3>
-      <p class="description">Practice adding and removing array elements.</p>
-      <div class="demo">
-        <input id="taskInput" placeholder="Enter task..."
-          onkeydown="if(event.key==='Enter') addTask()">
-        <button onclick="addTask()">Add Task</button>
-        <ul class="list" id="taskList">
-          <li>No tasks yet.</li>
-        </ul>
-      </div>
-      <div class="code">setTasks(prev => [...prev, task]);
-setTasks(prev =>
-  prev.filter(t => t.id !== id)
-);</div>
-    </div>
-
-    <!-- E3 -->
-    <div class="card">
-      <div class="number">EXERCISE 03</div>
-      <h3>Scoreboard</h3>
-      <p class="description">Two players share a parent component.</p>
-      <div class="demo">
-        <div class="grid">
-          <div>
-            <p>PLAYER 1</p>
-            <div class="count" id="p1">0</div>
-            <button onclick="scoreChange(1,-1)">−</button>
-            <button onclick="scoreChange(1,1)">+</button>
-          </div>
-          <div>
-            <p>PLAYER 2</p>
-            <div class="count" id="p2">0</div>
-            <button onclick="scoreChange(2,-1)">−</button>
-            <button onclick="scoreChange(2,1)">+</button>
-          </div>
-        </div>
-        <hr style="border-color:var(--border);margin:20px 0">
-        <p>Total Score</p>
-        <div class="count" id="totalScore">0</div>
-      </div>
-      <div class="code">const [p1, setP1] = useState(0);
-const [p2, setP2] = useState(0);
-const total = p1 + p2;</div>
-    </div>
-
-    <!-- E4 -->
-    <div class="card">
-      <div class="number">EXERCISE 04</div>
-      <h3>Live Word Counter</h3>
-      <p class="description">Count words and characters as you type.</p>
-      <div class="demo">
-        <textarea id="notes" rows="5"
-          placeholder="Start writing your notes..."
-          oninput="countWords()"></textarea>
-        <p class="result" id="wordResult">0 words · 0 characters</p>
-        <button class="secondary" onclick="clearNotes()">Clear Notes</button>
-      </div>
-      <div class="code">const words = text.trim()
-  ? text.trim().split(/\s+/).length
-  : 0;</div>
-    </div>
-
-  </div>
-</section>
-
-<section id="quiz">
-  <div class="section-title">
-    <small>03 / Knowledge check</small>
-    <h2>React State Quiz</h2>
-    <p>Seven questions to test your understanding.</p>
-  </div>
-
-  <div id="quizContainer"></div>
-
-  <div class="demo">
-    <h3 id="quizScore">0 / 7 Correct</h3>
-    <button onclick="checkQuiz()">Check My Answers</button>
-    <button class="secondary" onclick="resetQuiz()">Try Again</button>
-    <p class="result" id="quizFeedback"></p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <p>© 2026 Mukhammadamin Khakimov</p>
-    <p>Web Programming · 202537558 · Week 12</p>
-    <p style="margin-top:8px">Built with HTML, CSS & JavaScript</p>
-  </div>
-</footer>
-
-<script>
-
-
-let plainValue = 0;
-let plainClicks = 0;
-
-function plainIncrement() {
-  plainValue++;
-  plainClicks++;
-  document.getElementById('plainLog').textContent =
-    'Clicks: ' + plainClicks + ' | Internal value: ' + plainValue;
-}
-
-
-
-let counter = 0;
-
-function changeCounter(amount) {
-  counter += amount;
-  renderCounter();
-}
-
-function resetCounter() {
-  counter = 0;
-  renderCounter();
-}
-
-function renderCounter() {
-  document.getElementById('counter').textContent = counter;
-}
-
-
-
-function submitProfile() {
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const age = document.getElementById('age').value;
-
-  if (!name || !email || !age) {
-    document.getElementById('profileResult').textContent =
-      'Please complete all fields.';
-    return;
-  }
-
-  document.getElementById('profileResult').textContent =
-    `Welcome, ${name}! Email: ${email}, Age: ${age}`;
-}
-
-
-
-let user = {
-  name: '',
-  email: '',
-  bio: ''
-};
-
-function updateObject() {
-  user = {
-    ...user,
-    name: document.getElementById('objName').value,
-    email: document.getElementById('objEmail').value,
-    bio: document.getElementById('objBio').value
-  };
-
-  document.getElementById('objectResult').textContent =
-    `${user.name} | ${user.email} | ${user.bio}`;
-}
-
-
-
-let todos = [];
-let todoId = 0;
-
-function addTodo() {
-  const input = document.getElementById('todoInput');
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  todos = [...todos, {
-    id: ++todoId,
-    text,
-    done: false
-  }];
-
-  input.value = '';
-  renderTodos();
-}
-
-function renderTodos() {
-  const list = document.getElementById('todoList');
-  list.innerHTML = '';
-
-  if (!todos.length) {
-    list.innerHTML = '<li>No tasks yet.</li>';
-    return;
-  }
-
-  todos.forEach(todo => {
-    const li = document.createElement('li');
-
-    const label = document.createElement('span');
-    label.textContent = todo.text;
-    label.style.textDecoration = todo.done ? 'line-through' : 'none';
-    label.style.opacity = todo.done ? '.5' : '1';
-    label.style.cursor = 'pointer';
-    label.onclick = () => {
-      todos = todos.map(t =>
-        t.id === todo.id ? {...t, done: !t.done} : t
-      );
-      renderTodos();
-    };
-
-    const remove = document.createElement('button');
-    remove.textContent = '✕';
-    remove.className = 'danger';
-    remove.onclick = () => {
-      todos = todos.filter(t => t.id !== todo.id);
-      renderTodos();
-    };
-
-    li.append(label, remove);
-    list.appendChild(li);
-  });
-}
-
-
-
-const fruits = [
-  'Apple', 'Apricot', 'Banana', 'Blueberry',
-  'Cherry', 'Grape', 'Kiwi', 'Lemon',
-  'Mango', 'Orange', 'Peach', 'Pear',
-  'Plum', 'Strawberry'
-];
-
-function searchFruit() {
-  const query = document.getElementById('searchInput')
-    .value.toLowerCase();
-
-  const results = fruits.filter(fruit =>
-    fruit.toLowerCase().includes(query)
-  );
-
-  document.getElementById('fruitCount').textContent =
-    results.length + ' results';
-
-  const list = document.getElementById('fruitList');
-  list.innerHTML = '';
-
-  results.forEach(fruit => {
-    const li = document.createElement('li');
-    li.textContent = fruit;
-    list.appendChild(li);
-  });
-
-  if (!results.length) {
-    list.innerHTML = '<li>No fruits found.</li>';
-  }
-}
-
-searchFruit();
-
-
-
-let historyState = {
-  count: 0,
-  history: [0]
-};
-
-function updateHistory(count, history) {
-  historyState = {count, history};
-  renderHistory();
-}
-
-function historyChange(amount) {
-  const count = historyState.count + amount;
-  const history = [
-    ...historyState.history,
-    count
-  ].slice(-5);
-
-  updateHistory(count, history);
-}
-
-function historyReset() {
-  updateHistory(
-    0,
-    [...historyState.history, 0].slice(-5)
   );
 }
 
-function historyUndo() {
-  if (historyState.history.length < 2) return;
+function CounterBug(){
+  const [handlerRuns,setHandlerRuns] = useState(0);
+  let count = 0;
 
-  const history = historyState.history.slice(0, -1);
-  const count = history[history.length - 1];
-
-  updateHistory(count, history);
-}
-
-function renderHistory() {
-  document.getElementById('historyCount').textContent =
-    historyState.count;
-
-  document.getElementById('historyList').innerHTML =
-    historyState.history.map(value =>
-      `<span>${value}</span>`
-    ).join('');
-}
-
-
-
-let detailsVisible = false;
-
-function toggleDetails() {
-  detailsVisible = !detailsVisible;
-
-  const details = document.getElementById('details');
-  const button = document.getElementById('toggleButton');
-
-  details.hidden = !detailsVisible;
-  button.textContent = detailsVisible
-    ? 'Hide Details'
-    : 'Show Details';
-
-  button.setAttribute('aria-expanded', detailsVisible);
-}
-
-
-
-let tasks = [];
-let taskId = 0;
-
-function addTask() {
-  const input = document.getElementById('taskInput');
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  tasks = [...tasks, {
-    id: ++taskId,
-    text
-  }];
-
-  input.value = '';
-  renderTasks();
-}
-
-function renderTasks() {
-  const list = document.getElementById('taskList');
-  list.innerHTML = '';
-
-  if (!tasks.length) {
-    list.innerHTML = '<li>No tasks yet.</li>';
-    return;
+  function handleClick(){
+    count++;
+    setHandlerRuns(n=>n+1);
+    console.log("count =",count);
   }
 
-  tasks.forEach(task => {
-    const li = document.createElement('li');
-    const span = document.createElement('span');
-    span.textContent = task.text;
-
-    const button = document.createElement('button');
-    button.textContent = '✕';
-    button.className = 'danger';
-
-    button.onclick = () => {
-      tasks = tasks.filter(t => t.id !== task.id);
-      renderTasks();
-    };
-
-    li.append(span, button);
-    list.appendChild(li);
-  });
+  return <>
+    <h2>The problem without state</h2>
+    <p className="subtitle">A normal let variable is recreated on every render. React does not track its changes.</p>
+    <div className="box">
+      <div className="box-label">Screen value</div>
+      <div className="big-number">0</div>
+      <button className="action primary" onClick={handleClick}>+1 · Try it</button>
+    </div>
+    <p className="hint">Handler ran: <strong>{handlerRuns}</strong> times. The screen still shows 0 because the local variable does not persist between renders.</p>
+    <p className="hint">Takeaway: React re-renders when state changes, not when a normal variable changes.</p>
+  </>;
 }
 
+function CounterState(){
+  const [stale,setStale] = useState(0);
+  const [safe,setSafe] = useState(0);
 
-
-let player1 = 0;
-let player2 = 0;
-
-function scoreChange(player, amount) {
-  if (player === 1) player1 += amount;
-  else player2 += amount;
-
-  document.getElementById('p1').textContent = player1;
-  document.getElementById('p2').textContent = player2;
-
-  document.getElementById('totalScore').textContent =
-    player1 + player2;
-}
-
-
-
-function countWords() {
-  const text = document.getElementById('notes').value.trim();
-
-  const words = text
-    ? text.split(/\s+/).length
-    : 0;
-
-  const characters =
-    document.getElementById('notes').value.length;
-
-  document.getElementById('wordResult').textContent =
-    `${words} words · ${characters} characters`;
-}
-
-function clearNotes() {
-  document.getElementById('notes').value = '';
-  countWords();
-}
-
-
-
-const questions = [
-  {
-    question: 'Which statement distinguishes state from props?',
-    options: [
-      'A. Props are mutable by children.',
-      'B. State is received from a parent.',
-      'C. Props are read-only inputs; state is component-owned data.',
-      'D. Variables persist across renders.',
-      'E. State only holds numbers.'
-    ],
-    answer: 2,
-    explanation: 'Props come from parents, while state belongs to a component and can trigger re-renders.'
-  },
-  {
-    question: 'What does useState(0) return?',
-    options: [
-      'A. The number 0',
-      'B. An object',
-      'C. An array containing the current value and setter',
-      'D. Only a setter function',
-      'E. A Promise'
-    ],
-    answer: 2,
-    explanation: 'useState returns an array: [currentValue, setterFunction].'
-  },
-  {
-    question: 'Which violates the Rules of Hooks?',
-    options: [
-      'A. Calling useState at the top of a component',
-      'B. Calling useState inside an if statement',
-      'C. Calling useState in a custom hook',
-      'D. Calling two useState hooks at the top',
-      'E. Calling useState in a function component'
-    ],
-    answer: 1,
-    explanation: 'Hooks must not be called conditionally, inside loops, or nested functions.'
-  },
-  {
-    question: 'Three setCount(count + 1) calls run when count is 0. What is the final value?',
-    options: [
-      'A. 0',
-      'B. 1',
-      'C. 2',
-      'D. 3',
-      'E. It depends on a race condition'
-    ],
-    answer: 1,
-    explanation: 'All three calls use the same render snapshot. The final result is 1.'
-  },
-  {
-    question: 'What is a good design for three independent form fields?',
-    options: [
-      'A. Three separate useState calls',
-      'B. Always one state object',
-      'C. A global variable',
-      'D. Hooks inside a loop',
-      'E. Props'
-    ],
-    answer: 0,
-    explanation: 'Separate useState calls are a clear approach for independent fields.'
-  },
-  {
-    question: 'How do you add an item to array state immutably?',
-    options: [
-      'A. todos.push(x); setTodos(todos);',
-      'B. setTodos(todos.push(x));',
-      'C. setTodos(prev => [...prev, x]);',
-      'D. todos.unshift(x);',
-      'E. Mutate the previous array'
-    ],
-    answer: 2,
-    explanation: 'The spread operator creates a new array with the additional item.'
-  },
-  {
-    question: 'How should siblings share and edit the same state?',
-    options: [
-      'A. Synchronize separate copies manually',
-      'B. Lift state to their nearest common parent',
-      'C. Access each other internal setters',
-      'D. Use a global variable',
-      'E. Modify props directly'
-    ],
-    answer: 1,
-    explanation: 'Lifting state up allows the common parent to share values and callbacks.'
+  function tripleStale(){
+    setStale(stale+1);
+    setStale(stale+1);
+    setStale(stale+1);
   }
-];
+  function tripleSafe(){
+    setSafe(prev=>prev+1);
+    setSafe(prev=>prev+1);
+    setSafe(prev=>prev+1);
+  }
 
-function renderQuiz() {
-  const container = document.getElementById('quizContainer');
-  container.innerHTML = '';
-
-  questions.forEach((q, index) => {
-    const card = document.createElement('div');
-    card.className = 'quiz-card';
-
-    const heading = document.createElement('h3');
-    heading.textContent = `${index + 1}. ${q.question}`;
-    card.appendChild(heading);
-
-    q.options.forEach((option, optionIndex) => {
-      const label = document.createElement('label');
-      label.className = 'option';
-
-      const radio = document.createElement('input');
-      radio.type = 'radio';
-      radio.name = `question${index}`;
-      radio.value = optionIndex;
-
-      label.append(radio, document.createTextNode(option));
-      card.appendChild(label);
-    });
-
-    const feedback = document.createElement('div');
-    feedback.className = 'feedback';
-    feedback.id = `feedback${index}`;
-
-    card.appendChild(feedback);
-    container.appendChild(card);
-  });
+  return <>
+    <h2>useState & functional updates</h2>
+    <p className="subtitle">Compare a direct state update with a functional update that uses the latest value.</p>
+    <div className="grid">
+      <div className="box">
+        <div className="box-label">Direct update · stale value</div>
+        <div className="big-number">{stale}</div>
+        <button className="action primary" onClick={tripleStale}>Run 3 updates</button>
+        <p className="hint">setStale(stale + 1) × 3</p>
+      </div>
+      <div className="box">
+        <div className="box-label">Functional update · safe</div>
+        <div className="big-number success">{safe}</div>
+        <button className="action" onClick={tripleSafe}>Run 3 updates</button>
+        <p className="hint">setSafe(prev =&gt; prev + 1) × 3</p>
+      </div>
+    </div>
+    <div className="button-row">
+      <button className="action" onClick={()=>setStale(0)}>Reset direct</button>
+      <button className="action" onClick={()=>setSafe(0)}>Reset functional</button>
+    </div>
+    <p className="hint">One click adds 1 to the left counter and 3 to the right counter.</p>
+  </>;
 }
 
-function checkQuiz() {
-  let score = 0;
+function UserForm(){
+  const [name,setName] = useState("");
+  const [email,setEmail] = useState("");
+  const [age,setAge] = useState("");
+  const [subscribed,setSubscribed] = useState(false);
+  const [submitted,setSubmitted] = useState(false);
 
-  questions.forEach((q, index) => {
-    const selected = document.querySelector(
-      `input[name="question${index}"]:checked`
-    );
+  function handleSubmit(e){
+    e.preventDefault();
+    setSubmitted(true);
+  }
 
-    const feedback = document.getElementById(`feedback${index}`);
+  if(submitted){
+    return <>
+      <h2>Form submitted</h2>
+      <p className="subtitle">Each field is stored in its own state variable.</p>
+      <div className="output">
+        <p>Thanks, <strong>{name}</strong>!</p>
+        <p>Email: <strong>{email}</strong></p>
+        <p>Age: <strong>{age}</strong></p>
+        <p>Subscribed: <strong>{subscribed?"Yes":"No"}</strong></p>
+      </div>
+      <div className="button-row">
+        <button className="action primary" onClick={()=>setSubmitted(false)}>← Edit details</button>
+        <button className="action" onClick={()=>{setName("");setEmail("");setAge("");setSubscribed(false);setSubmitted(false)}}>Clear form</button>
+      </div>
+    </>;
+  }
 
-    if (!selected) {
-      feedback.textContent = 'Please select an answer.';
-      feedback.style.color = '#ffbd69';
-      return;
-    }
-
-    if (Number(selected.value) === q.answer) {
-      score++;
-      feedback.textContent = '✓ Correct! ' + q.explanation;
-      feedback.style.color = '#37d6a0';
-    } else {
-      feedback.textContent = '✕ Incorrect. ' + q.explanation;
-      feedback.style.color = '#ff7184';
-    }
-  });
-
-  document.getElementById('quizScore').textContent =
-    `${score} / 7 Correct`;
-
-  document.getElementById('quizFeedback').textContent =
-    score === 7
-      ? 'Excellent work! You got all answers correct.'
-      : 'Keep practicing! Review the explanations above.';
+  return <>
+    <h2>Multiple useState calls</h2>
+    <p className="subtitle">Each independent form value has its own state.</p>
+    <form onSubmit={handleSubmit}>
+      <div className="grid">
+        <div className="field">
+          <label>Name</label>
+          <input required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/>
+        </div>
+        <div className="field">
+          <label>Email</label>
+          <input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/>
+        </div>
+        <div className="field">
+          <label>Age</label>
+          <input required type="number" min="1" max="120" value={age} onChange={e=>setAge(e.target.value)} placeholder="Your age"/>
+        </div>
+        <div className="field">
+          <label>Newsletter</label>
+          <div className="inline-check">
+            <input id="subscribe" type="checkbox" checked={subscribed} onChange={e=>setSubscribed(e.target.checked)}/>
+            <label htmlFor="subscribe">Subscribe to updates</label>
+          </div>
+        </div>
+      </div>
+      <button className="action primary" type="submit">Submit information →</button>
+    </form>
+  </>;
 }
 
-function resetQuiz() {
-  document.querySelectorAll('#quizContainer input')
-    .forEach(input => input.checked = false);
+function ProfileForm(){
+  const [user,setUser] = useState({name:"",email:"",bio:""});
 
-  questions.forEach((q, index) => {
-    document.getElementById(`feedback${index}`).textContent = '';
-  });
+  function handleChange(field,value){
+    setUser(prev=>({...prev,[field]:value}));
+  }
 
-  document.getElementById('quizScore').textContent = '0 / 7 Correct';
-  document.getElementById('quizFeedback').textContent = '';
+  return <>
+    <h2>State with objects</h2>
+    <p className="subtitle">Update one property by creating a new object with the spread operator.</p>
+    <div className="grid">
+      <form onSubmit={e=>e.preventDefault()}>
+        <div className="field">
+          <label>Name</label>
+          <input value={user.name} onChange={e=>handleChange("name",e.target.value)} placeholder="Your name"/>
+        </div>
+        <div className="field">
+          <label>Email</label>
+          <input type="email" value={user.email} onChange={e=>handleChange("email",e.target.value)} placeholder="you@example.com"/>
+        </div>
+        <div className="field">
+          <label>Bio</label>
+          <textarea rows="4" value={user.bio} onChange={e=>handleChange("bio",e.target.value)} placeholder="Write a short bio..."/>
+        </div>
+      </form>
+      <div>
+        <div className="box-label">Live state preview</div>
+        <div className="output mono" style={{marginTop:10}}>{JSON.stringify(user,null,2)}</div>
+        <p className="hint success">● A new object is created on every update.</p>
+      </div>
+    </div>
+  </>;
 }
 
-renderQuiz();
+function TodoList(){
+  const [todos,setTodos] = useState([
+    {id:1,text:"Read the React lesson",done:true},
+    {id:2,text:"Practice useState",done:false},
+    {id:3,text:"Build the challenge",done:false}
+  ]);
+  const [input,setInput] = useState("");
 
+  function addTodo(e){
+    e.preventDefault();
+    const text=input.trim();
+    if(!text)return;
+    setTodos(prev=>[...prev,{id:Date.now(),text,done:false}]);
+    setInput("");
+  }
+  function removeTodo(id){
+    setTodos(prev=>prev.filter(todo=>todo.id!==id));
+  }
+  function toggleTodo(id){
+    setTodos(prev=>prev.map(todo=>todo.id===id?{...todo,done:!todo.done}:todo));
+  }
+
+  const completed=todos.filter(t=>t.done).length;
+
+  return <>
+    <h2>State with arrays</h2>
+    <p className="subtitle">Add with spread, remove with filter, and toggle with map. Avoid mutating state directly.</p>
+    <form onSubmit={addTodo}>
+      <div className="field">
+        <label>New task</label>
+        <div style={{display:"flex",gap:9}}>
+          <input value={input} onChange={e=>setInput(e.target.value)} placeholder="What needs to be done?"/>
+          <button className="action primary" type="submit">Add</button>
+        </div>
+      </div>
+    </form>
+    <ul className="list">
+      {todos.map(todo=>(
+        <li key={todo.id}>
+          <label className="inline-check" style={{margin:0,flex:1}}>
+            <input type="checkbox" checked={todo.done} onChange={()=>toggleTodo(todo.id)}/>
+            <span className={todo.done?"done":""}>{todo.text}</span>
+          </label>
+          <button className="action" type="button" onClick={()=>removeTodo(todo.id)}>Remove</button>
+        </li>
+      ))}
+    </ul>
+    <div className="output" style={{marginTop:18}}>
+      Total: <strong>{todos.length}</strong> &nbsp;·&nbsp; Completed: <strong className="success">{completed}</strong>
+    </div>
+  </>;
+}
+
+function SearchBar({onSearch}){
+  const [input,setInput] = useState("");
+  function handleChange(e){
+    const value=e.target.value;
+    setInput(value);
+    onSearch(value);
+  }
+  return <div className="field">
+    <label>Search fruits</label>
+    <input value={input} onChange={handleChange} placeholder="e.g. ap, an, ch..."/>
+  </div>;
+}
+
+function ResultList({query,results}){
+  return <div>
+    <h3 style={{marginTop:0}}>Results {query&&<>for “{query}”</>}</h3>
+    {results.length===0?<p className="hint">No results found.</p>:(
+      <ul className="list">
+        {results.map(fruit=><li key={fruit}><span className="fruit">{fruit}</span><span className="status">MATCH</span></li>)}
+      </ul>
+    )}
+  </div>;
+}
+
+function SearchPage(){
+  const [query,setQuery] = useState("");
+  const [results,setResults] = useState(FRUITS);
+
+  function handleSearch(value){
+    setQuery(value);
+    const q=value.trim().toLowerCase();
+    setResults(q?FRUITS.filter(fruit=>fruit.includes(q)):FRUITS);
+  }
+
+  return <>
+    <h2>Lifting state up</h2>
+    <p className="subtitle">The parent owns the state. SearchBar sends updates up through a callback, and ResultList receives data through props.</p>
+    <div className="grid">
+      <div className="box">
+        <SearchBar onSearch={handleSearch}/>
+        <p className="hint">Events flow up through a callback.</p>
+      </div>
+      <div className="box">
+        <ResultList query={query} results={results}/>
+      </div>
+    </div>
+    <p className="hint success">Data flows down → props. Events flow up → callback.</p>
+  </>;
+}
+
+function CounterHistory(){
+  const [count,setCount] = useState(0);
+  const [history,setHistory] = useState([0]);
+  const countRef = useRef(0);
+
+  function change(delta){
+    const next=countRef.current+delta;
+    countRef.current=next;
+    setCount(next);
+    setHistory(prev=>[...prev,next].slice(-5));
+  }
+  function reset(){
+    countRef.current=0;
+    setCount(0);
+    setHistory(prev=>[...prev,0].slice(-5));
+  }
+  function undo(){
+    if(history.length<2)return;
+    const previous=history[history.length-2];
+    countRef.current=previous;
+    setCount(previous);
+    setHistory(prev=>prev.slice(0,-1));
+  }
+
+  return <>
+    <h2>Counter with History</h2>
+    <p className="subtitle">Every change is recorded. Undo restores the previous value. Only the last five values are kept.</p>
+    <div className="box" style={{textAlign:"center"}}>
+      <div className="box-label">Current value</div>
+      <div className="big-number" style={{fontSize:72}}>{count}</div>
+      <div className="button-row" style={{justifyContent:"center"}}>
+        <button className="action primary" onClick={()=>change(1)}>+1</button>
+        <button className="action" onClick={()=>change(-1)}>-1</button>
+        <button className="action" onClick={reset}>Reset</button>
+        <button className="action" onClick={undo} disabled={history.length<2}>Undo ↶</button>
+      </div>
+    </div>
+    <h3>History · Last 5 values</h3>
+    <div className="output mono">[{history.join(", ")}]</div>
+    <p className="hint">Undo works only when history has at least two values. The ref keeps the current value available without triggering a render.</p>
+  </>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
 </script>
-
 </body>
 </html>

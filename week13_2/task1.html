@@ -2,958 +2,668 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 13.2 | React Router & Navigation</title>
-
-<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@remix-run/router@1.21.0/dist/router.umd.min.js"></script>
-<script src="https://unpkg.com/react-router@6.28.0/dist/umd/react-router.development.js"></script>
-<script src="https://unpkg.com/react-router-dom@6.28.0/dist/umd/react-router-dom.development.js"></script>
-
-<style>
-:root {
-    --bg: #0b1020;
-    --surface: #141d31;
-    --surface-light: #1b2840;
-    --red: #a8324a;
-    --red-light: #d85a72;
-    --gold: #d8b66d;
-    --text: #f0f2f8;
-    --muted: #9aa6bc;
-    --border: #2b3851;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Segoe UI", Arial, sans-serif;
-    line-height: 1.7;
-}
-
-button, input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-.container {
-    width: min(1100px, 92%);
-    margin: auto;
-}
-
-/* HEADER */
-
-header {
-    background: #10182b;
-    border-bottom: 1px solid var(--border);
-    padding: 22px 0;
-}
-
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.logo {
-    color: var(--gold);
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: var(--red-light);
-}
-
-.header-label {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* HERO */
-
-.hero {
-    padding: 75px 0;
-    background:
-        radial-gradient(circle at 85% 20%, #462337 0%, transparent 35%),
-        linear-gradient(135deg, #111a2d, #0b1020);
-    border-bottom: 1px solid var(--border);
-}
-
-.eyebrow {
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.hero h1 {
-    font-size: clamp(34px, 5vw, 55px);
-    line-height: 1.2;
-    margin: 15px 0;
-}
-
-.hero h1 span {
-    color: var(--red-light);
-}
-
-.hero p {
-    color: var(--muted);
-    max-width: 720px;
-}
-
-/* GENERAL SECTIONS */
-
-main {
-    padding: 55px 0;
-}
-
-.section-title {
-    margin-bottom: 25px;
-}
-
-.section-title h2 {
-    font-size: 29px;
-    margin-bottom: 8px;
-}
-
-.section-title p {
-    color: var(--muted);
-}
-
-.card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 25px;
-    margin-bottom: 25px;
-    box-shadow: 0 12px 35px rgba(0,0,0,.16);
-}
-
-.card h3 {
-    color: var(--gold);
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* TAGS */
-
-.demo-badge {
-    display: inline-block;
-    background: #30202f;
-    border: 1px solid #704052;
-    color: #f08ba0;
-    padding: 7px 13px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* BUTTONS */
-
-.btn {
-    display: inline-block;
-    background: var(--red);
-    color: white;
-    padding: 10px 18px;
-    border: 1px solid var(--red);
-    border-radius: 7px;
-    transition: .25s;
-}
-
-.btn:hover {
-    background: var(--red-light);
-    border-color: var(--red-light);
-    transform: translateY(-2px);
-}
-
-.btn-primary {
-    background: var(--red);
-}
-
-.btn-text {
-    color: var(--gold);
-    border-bottom: 1px solid var(--gold);
-    padding: 7px;
-}
-
-.btn-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 15px 0;
-}
-
-.demo-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-/* DEMO AREA */
-
-.demo-inner {
-    background: #10192b;
-    padding: 22px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-.demo-note {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 14px 0;
-}
-
-.demo-nav {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 17px 0;
-}
-
-.demo-nav a {
-    padding: 9px 16px;
-    border-radius: 6px;
-    background: var(--surface-light);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    font-size: 13px;
-    transition: .2s;
-}
-
-.demo-nav a:hover,
-.demo-nav a.is-active {
-    background: #422333;
-    color: #ff9bad;
-    border-color: var(--red);
-}
-
-.path-bar {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 12px 15px;
-    background: #090f1d;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    margin: 18px 0;
-    font-size: 12px;
-}
-
-.path-bar span {
-    color: var(--muted);
-}
-
-.path-bar b {
-    color: var(--gold);
-    overflow-wrap: anywhere;
-}
-
-.demo-page {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 22px;
-    margin-top: 12px;
-}
-
-.demo-page h4 {
-    font-size: 19px;
-    color: var(--gold);
-    margin-bottom: 8px;
-}
-
-.demo-page p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.demo-code {
-    background: #090f1d;
-    color: #e9c77e;
-    border: 1px solid var(--border);
-    padding: 12px;
-    margin: 10px 0;
-    border-radius: 6px;
-    font-family: Consolas, monospace;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
-
-/* OUTLET */
-
-.demo-shell {
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    overflow: hidden;
-}
-
-.demo-banner {
-    background: #422333;
-    color: #f3a0b1;
-    padding: 15px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.demo-slot {
-    background: #10192b;
-    padding: 15px;
-    min-height: 100px;
-}
-
-.demo-banner--foot {
-    background: #18243a;
-    color: var(--gold);
-}
-
-/* FORM */
-
-.field-input {
-    width: 100%;
-    padding: 12px;
-    background: #090f1d;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    color: white;
-    margin: 10px 0 15px;
-    outline: none;
-}
-
-.field-input:focus {
-    border-color: var(--gold);
-}
-
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0,0,0,0);
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    background: #10182b;
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-@media(max-width:650px) {
-    .header-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .demo-row {
-        align-items: flex-start;
-    }
-
-    .path-bar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio Editor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #172033;
+            padding: 30px 16px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .editor {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 26px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .radio-group input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .counter {
+            text-align: right;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .skill-input {
+            display: flex;
+            gap: 8px;
+        }
+
+        .skill-input input {
+            flex: 1;
+        }
+
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn {
+            background: #e0eaff;
+            color: #1d4ed8;
+        }
+
+        .add-btn:hover {
+            background: #c7d9ff;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .skill {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .skill button {
+            background: none;
+            color: #1d4ed8;
+            padding: 0 0 0 7px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #1d4ed8;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #1e40af;
+        }
+
+        .preview {
+            text-align: center;
+            min-height: 350px;
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            background: #dbeafe;
+            margin: 10px auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #1d4ed8;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview h3 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .preview p {
+            color: #64748b;
+            line-height: 1.6;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-major {
+            color: #2563eb !important;
+            font-weight: bold;
+        }
+
+        .preview-skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .preview-skills span {
+            background: #f1f5f9;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .preview-actions button {
+            flex: 1;
+        }
+
+        .edit-btn {
+            background: #e0eaff;
+            color: #1d4ed8;
+        }
+
+        .reset-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty {
+            padding: 55px 10px;
+            color: #94a3b8;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 750px) {
+            .editor {
+                grid-template-columns: 1fr;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="container header-content">
-        <div class="logo">M<span>.</span> PORTFOLIO</div>
-        <div class="header-label">
-            Web Programming · K0126_002 · Week 13.2
-        </div>
-    </div>
-</header>
+<div class="container">
 
-<section class="hero">
-    <div class="container">
-        <div class="eyebrow">React Development / Week 13.2</div>
-
-        <h1>
-            React Router &<br>
-            <span>Navigation</span>
-        </h1>
-
-        <p>
-            Multi-page applications without page reloads.
-            Explore routes, links, URL parameters, programmatic
-            navigation, nested layouts and query strings.
+    <header>
+        <p class="tag">Student Workspace</p>
+        <h1>Portfolio Editor</h1>
+        <p class="subtitle">
+            Create and customize your personal student portfolio.
+            Enter your information and preview your profile.
         </p>
-    </div>
-</section>
+    </header>
 
-<main class="container">
+    <main class="editor">
 
-    <div class="section-title">
-        <div class="eyebrow">Learning Objectives</div>
-        <h2>React Router Practice</h2>
-        <p>Five important navigation concepts and four practical exercises.</p>
-    </div>
+        <!-- FORM SECTION -->
+        <section class="panel">
+            <h2>Personal Information</h2>
+            
+            <form id="portfolioForm">
 
-    <div class="card">
-        <h3>Topics Covered</h3>
-        <div class="demo-row">
-            <span class="demo-badge">Routes & Route</span>
-            <span class="demo-badge">Link / NavLink</span>
-            <span class="demo-badge">useParams</span>
-            <span class="demo-badge">useNavigate</span>
-            <span class="demo-badge">Outlet</span>
-            <span class="demo-badge">useSearchParams</span>
-        </div>
-    </div>
+                <div class="row">
+                    <div class="field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                        <div class="error" id="nameError"></div>
+                    </div>
 
-    <div class="section-title">
-        <div class="eyebrow">Practice Exercises</div>
-        <h2>Exercises 01–04</h2>
-        <p>Interactive demonstrations of React Router functionality.</p>
-    </div>
+                    <div class="field">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId"
+                        placeholder="10 digit ID" maxlength="10">
+                        <div class="error" id="idError"></div>
+                    </div>
+                </div>
 
-    <div class="card">
-        <h3>Exercise 01 — Link vs &lt;a href&gt;</h3>
-        <div data-demo="ex1-link"></div>
-    </div>
+                <div class="row">
+                    <div class="field">
+                        <label for="major">Major</label>
+                        <select id="major">
+                            <option value="">Select your major</option>
+                            <option>Computer Engineering</option>
+                            <option>Software Engineering</option>
+                            <option>Information Systems</option>
+                            <option>Data Science</option>
+                            <option>Business Administration</option>
+                            <option>Design & Multimedia</option>
+                        </select>
+                        <div class="error" id="majorError"></div>
+                    </div>
 
-    <div class="card">
-        <h3>Exercise 02 — Two Params in One Path</h3>
-        <div data-demo="ex2-params"></div>
-    </div>
+                    <div class="field">
+                        <label>Year of Study</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="year" value="1"> 1</label>
+                            <label><input type="radio" name="year" value="2"> 2</label>
+                            <label><input type="radio" name="year" value="3"> 3</label>
+                            <label><input type="radio" name="year" value="4"> 4</label>
+                        </div>
+                        <div class="error" id="yearError"></div>
+                    </div>
+                </div>
 
-    <div class="card">
-        <h3>Exercise 03 — Replace After a Submit</h3>
-        <div data-demo="ex3-replace"></div>
-    </div>
+                <div class="field">
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" maxlength="200"
+                        placeholder="Write something about yourself..."></textarea>
+                    <div class="counter" id="counter">0 / 200</div>
+                    <div class="error" id="bioError"></div>
+                </div>
 
-    <div class="card">
-        <h3>Exercise 04 — What Outlet Is For</h3>
-        <div data-demo="ex4-outlet"></div>
-    </div>
+                <div class="field">
+                    <label for="photo">Profile Photo</label>
+                    <input type="file" id="photo" accept="image/*">
+                    <div class="error" id="photoError"></div>
+                </div>
 
-    <div class="section-title">
-        <div class="eyebrow">Practice Challenge</div>
-        <h2>Course Catalog</h2>
-        <p>Five routes, five courses and a shared navigation layout.</p>
-    </div>
+                <div class="field">
+                    <label for="skillInput">Skills (Optional)</label>
+                    <div class="skill-input">
+                        <input type="text" id="skillInput"
+                               placeholder="Enter a skill">
+                        <button type="button" class="add-btn" id="addSkill">
+                            Add
+                        </button>
+                    </div>
+                    <div class="skills" id="skillsList"></div>
+                </div>
 
-    <div class="card">
-        <div data-demo="challenge"></div>
-    </div>
+                <button type="submit" class="submit-btn">
+                    Create Portfolio
+                </button>
 
-</main>
+            </form>
+        </section>
 
-<footer>
-    © 2026 Mukhammadamin · Web Programming K0126_002
-    <br>
-    React Router & Navigation
-</footer>
+        <!-- PREVIEW SECTION -->
+        <section class="panel">
+            <h2>Portfolio Preview</h2>
+
+            <div id="emptyPreview" class="empty">
+                <div class="empty-icon">👤</div>
+                <h3>Your profile will appear here</h3>
+                <p>Complete the form and click Create Portfolio.</p>
+            </div>
+
+            <div id="profilePreview" style="display:none">
+
+                <div class="preview">
+                    <div class="avatar" id="previewAvatar"></div>
+
+                    <h3 id="previewName"></h3>
+                    <p id="previewId"></p>
+                    <p class="preview-major" id="previewMajor"></p>
+                    <p id="previewYear"></p>
+                    <p id="previewBio"></p>
+
+                    <div class="preview-skills" id="previewSkills"></div>
+                </div>
+
+                <div class="preview-actions">
+                    <button class="edit-btn" id="editBtn" type="button">
+                        Edit Profile
+                    </button>
+
+                    <button class="reset-btn" id="resetBtn" type="button">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Web Programming · Student Portfolio Editor
+    </footer>
+
+</div>
 
 <script>
-(function () {
-  "use strict";
+    // Get HTML elements
+    const form = document.getElementById("portfolioForm");
 
-  if (!window.React || !window.ReactDOM || !window.ReactRouterDOM) return;
+    const nameInput = document.getElementById("name");
+    const idInput = document.getElementById("studentId");
+    const majorInput = document.getElementById("major");
+    const bioInput = document.getElementById("bio");
+    const photoInput = document.getElementById("photo");
+    const skillInput = document.getElementById("skillInput");
 
-  var h = React.createElement;
-  var useState = React.useState;
-  var useRef = React.useRef;
+    const skillsList = document.getElementById("skillsList");
 
-  var RR = window.ReactRouterDOM;
-  var Link = RR.Link;
-  var NavLink = RR.NavLink;
-  var Routes = RR.Routes;
-  var Route = RR.Route;
-  var MemoryRouter = RR.MemoryRouter;
-  var Outlet = RR.Outlet;
-  var Navigate = RR.Navigate;
-  var useParams = RR.useParams;
-  var useNavigate = RR.useNavigate;
-  var useLocation = RR.useLocation;
-  var useNavigationType = RR.useNavigationType;
+    let skills = [];
+    let photoURL = "";
 
-  function mount(name, Component) {
-    var node = document.querySelector('[data-demo="' + name + '"]');
-    if (!node) return;
-    ReactDOM.createRoot(node).render(h(Component));
-  }
+    // Update bio counter
+    bioInput.addEventListener("input", function() {
+        document.getElementById("counter").textContent =
+            bioInput.value.length + " / 200";
+    });
 
-  /* ------------------------------------------------------------------ */
-  /* Shared demo pieces                                                  */
-  /* ------------------------------------------------------------------ */
+    // Add skill
+    document.getElementById("addSkill").addEventListener("click", addSkill);
 
-  function PathBar() {
-    var loc = useLocation();
-    var type = useNavigationType();
+    skillInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            addSkill();
+        }
+    });
 
-    return h(
-      "div",
-      { className: "path-bar" },
-      h("span", null, "URL"),
-      h("b", null, loc.pathname + (loc.search || "")),
-      h("span", null, "navigation: " + type)
-    );
-  }
+    function addSkill() {
+        const value = skillInput.value.trim();
 
-  function MiniNav(props) {
-    return h(
-      "nav",
-      { className: "demo-nav", "aria-label": props.label || "Demo navigation" },
-      props.items.map(function (item) {
-        return h(
-          NavLink,
-          {
-            key: item.to,
-            to: item.to,
-            end: item.end,
-            className: function (state) {
-              return state.isActive ? "is-active" : "";
-            }
-          },
-          item.label
+        if (value === "") return;
+
+        const exists = skills.some(
+            skill => skill.toLowerCase() === value.toLowerCase()
         );
-      })
-    );
-  }
 
-  function DemoPage(props) {
-    return h(
-      "div",
-      { className: "demo-page" },
-      h("h4", null, props.title),
-      h("p", null, props.text)
-    );
-  }
+        if (exists) {
+            skillInput.value = "";
+            return;
+        }
 
-  /* ------------------------------------------------------------------ */
-  /* Exercise 1 — Link vs <a href>                                       */
-  /* ------------------------------------------------------------------ */
+        skills.push(value);
+        skillInput.value = "";
 
-  function LinkVsAnchorDemo() {
-    function App() {
-      var countState = useState(0);
-      var count = countState[0];
-      var setCount = countState[1];
-
-      var started = useRef(new Date().toLocaleTimeString());
-
-      return h(
-        "div",
-        { className: "demo-inner" },
-
-        h(
-          "div",
-          { className: "demo-row" },
-
-          h("span", { className: "demo-badge" }, "clicks: " + count),
-
-          h("span", { className: "demo-badge" }, "session started " + started.current),
-
-          h(
-            "button",
-            {
-              type: "button",
-              className: "btn",
-              onClick: function () {
-                setCount(function (c) { return c + 1; });
-              }
-            },
-            "Add a click"
-          )
-        ),
-
-        h("p", { className: "demo-note" }, "Add a few clicks, then change page with the links below."),
-
-        h(MiniNav, {
-          items: [
-            { to: "/", label: "Profile", end: true },
-            { to: "/settings", label: "Settings" }
-          ]
-        }),
-
-        h(PathBar),
-
-        h(
-          Routes,
-          null,
-
-          h(Route, {
-            path: "/",
-            element: h(DemoPage, {
-              title: "Profile",
-              text: "Still " + count + " clicks and the same start time. Link kept the React state; a plain <a href> would have fetched a new document and reset both."
-            })
-          }),
-
-          h(Route, {
-            path: "/settings",
-            element: h(DemoPage, {
-              title: "Settings",
-              text: "Still " + count + " clicks. Nothing was reloaded, so nothing was lost."
-            })
-          })
-        )
-      );
+        displaySkills();
     }
 
-    return h(MemoryRouter, { initialEntries: ["/"] }, h(App));
-  }
+    // Display skills
+    function displaySkills() {
+        skillsList.innerHTML = "";
 
-  /* ------------------------------------------------------------------ */
-  /* Exercise 2 — two params in one path                                 */
-  /* ------------------------------------------------------------------ */
+        skills.forEach(function(skill, index) {
+            const item = document.createElement("span");
+            item.className = "skill";
 
-  function TwoParamsDemo() {
-    function Review() {
-      var params = useParams();
-      var productId = params.productId;
-      var reviewId = params.reviewId;
+            item.textContent = skill + " ";
 
-      return h(
-        "div",
-        { className: "demo-page" },
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.textContent = "×";
 
-        h("h4", null, "Review #" + reviewId + " on product #" + productId),
+            removeButton.addEventListener("click", function() {
+                skills.splice(index, 1);
+                displaySkills();
+            });
 
-        h("div", { className: "demo-code" }, "const { productId, reviewId } = useParams()"),
-
-        h("div", { className: "demo-code" }, "useParams() → " + JSON.stringify(params)),
-
-        h(
-          "p",
-          { className: "demo-note" },
-          "Both values are strings: productId + 1 would give “" + (productId + 1) + "”, so use Number(productId) + 1 = " + (Number(productId) + 1) + "."
-        ),
-
-        h("p", { className: "demo-note" }, "Route: /products/:productId/reviews/:reviewId")
-      );
+            item.appendChild(removeButton);
+            skillsList.appendChild(item);
+        });
     }
 
-    function App() {
-      return h(
-        "div",
-        { className: "demo-inner" },
+    // Preview selected photo
+    photoInput.addEventListener("change", function() {
+        const file = photoInput.files[0];
 
-        h(MiniNav, {
-          items: [
-            { to: "/products/42/reviews/7", label: "42 / 7" },
-            { to: "/products/9/reviews/3", label: "9 / 3" }
-          ]
-        }),
+        if (!file) {
+            photoURL = "";
+            return;
+        }
 
-        h(PathBar),
+        if (!file.type.startsWith("image/")) {
+            alert("Please select an image file.");
+            photoInput.value = "";
+            photoURL = "";
+            return;
+        }
 
-        h(
-          Routes,
-          null,
+        photoURL = URL.createObjectURL(file);
+    });
 
-          h(Route, {
-            path: "/products/:productId/reviews/:reviewId",
-            element: h(Review)
-          }),
-
-          h(Route, {
-            path: "*",
-            element: h(DemoPage, {
-              title: "Pick a review",
-              text: "Use one of the two links above to fill both params."
-            })
-          })
-        )
-      );
+    // Clear error messages
+    function clearErrors() {
+        document.querySelectorAll(".error").forEach(function(error) {
+            error.textContent = "";
+        });
     }
 
-    return h(MemoryRouter, {
-      initialEntries: ["/products/42/reviews/7"]
-    }, h(App));
-  }
+    // Validate form
+    function validateForm() {
+        clearErrors();
 
-  /* ------------------------------------------------------------------ */
-  /* Exercise 3 — replace after a submit                                 */
-  /* ------------------------------------------------------------------ */
+        let valid = true;
 
-  function ReplaceAfterSubmitDemo() {
-    function Checkout() {
-      var navigate = useNavigate();
+        if (nameInput.value.trim() === "") {
+            document.getElementById("nameError").textContent =
+                "Name is required.";
+            valid = false;
+        }
 
-      var emailState = useState("");
-      var email = emailState[0];
-      var setEmail = emailState[1];
+        if (!/^\d{10}$/.test(idInput.value.trim())) {
+            document.getElementById("idError").textContent =
+                "Student ID must contain exactly 10 digits.";
+            valid = false;
+        }
 
-      return h(
-        "form",
-        {
-          className: "demo-page",
+        if (majorInput.value === "") {
+            document.getElementById("majorError").textContent =
+                "Please select your major.";
+            valid = false;
+        }
 
-          onSubmit: function (e) {
-            e.preventDefault();
-            navigate("/success", { replace: true });
-          }
-        },
+        if (!document.querySelector('input[name="year"]:checked')) {
+            document.getElementById("yearError").textContent =
+                "Please select your study year.";
+            valid = false;
+        }
 
-        h("h4", null, "Checkout"),
+        if (bioInput.value.trim() === "") {
+            document.getElementById("bioError").textContent =
+                "Bio is required.";
+            valid = false;
+        }
 
-        h("label", {
-          className: "visually-hidden",
-          htmlFor: "co-email"
-        }, "Email"),
+        if (!photoURL) {
+            document.getElementById("photoError").textContent =
+                "Please upload a profile photo.";
+            valid = false;
+        }
 
-        h("input", {
-          id: "co-email",
-          className: "field-input",
-          type: "email",
-          value: email,
-          placeholder: "you@example.com",
-          onChange: function (e) {
-            setEmail(e.target.value);
-          }
-        }),
-
-        h("button", {
-          type: "submit",
-          className: "btn btn-primary"
-        }, "Pay and continue"),
-
-        h("p", {
-          className: "demo-note"
-        }, "Submitting calls navigate('/success', { replace: true }).")
-      );
+        return valid;
     }
 
-    function Success() {
-      var navigate = useNavigate();
+    // Submit form and create portfolio
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-      return h(
-        "div",
-        { className: "demo-page" },
+        if (!validateForm()) return;
 
-        h("h4", null, "Order confirmed"),
+        const selectedYear =
+            document.querySelector('input[name="year"]:checked').value;
 
-        h("p", null, "The checkout entry was replaced, so it is no longer in the history stack."),
+        document.getElementById("previewName").textContent =
+            nameInput.value.trim();
 
-        h(
-          "div",
-          { className: "btn-row" },
+        document.getElementById("previewId").textContent =
+            "Student ID: " + idInput.value.trim();
 
-          h("button", {
-            type: "button",
-            className: "btn",
-            onClick: function () {
-              navigate(-1);
-            }
-          }, "Press Back (-1)"),
+        document.getElementById("previewMajor").textContent =
+            majorInput.value;
 
-          h(Link, {
-            className: "btn-text",
-            to: "/checkout"
-          }, "Back to checkout")
-        ),
+        document.getElementById("previewYear").textContent =
+            "Year " + selectedYear;
 
-        h("p", {
-          className: "demo-note"
-        }, "Back lands on the cart, not on the form you just sent.")
-      );
-    }
+        document.getElementById("previewBio").textContent =
+            bioInput.value.trim();
 
-    function Cart() {
-      return h(DemoPage, {
-        title: "Cart",
-        text: "This page sits under the checkout in history. Press Back from the confirmation and you arrive here."
-      });
-    }
+        // Display photo
+        const avatar = document.getElementById("previewAvatar");
+        avatar.innerHTML = "";
 
-    function App() {
-      return h(
-        "div",
-        { className: "demo-inner" },
+        const image = document.createElement("img");
+        image.src = photoURL;
+        image.alt = "Profile photo";
 
-        h(PathBar),
+        avatar.appendChild(image);
 
-        h(
-          Routes,
-          null,
+        // Display skills
+        const previewSkills = document.getElementById("previewSkills");
+        previewSkills.innerHTML = "";
 
-          h(Route, {
-            path: "/cart",
-            element: h(Cart)
-          }),
+        skills.forEach(function(skill) {
+            const span = document.createElement("span");
+            span.textContent = skill;
+            previewSkills.appendChild(span);
+        });
 
-          h(Route, {
-            path: "/checkout",
-            element: h(Checkout)
-          }),
+        document.getElementById("emptyPreview").style.display = "none";
+        document.getElementById("profilePreview").style.display = "block";
+    });
 
-          h(Route, {
-            path: "/success",
-            element: h(Success)
-          }),
+    // Edit profile
+    document.getElementById("editBtn").addEventListener("click", function() {
+        document.getElementById("profilePreview").style.display = "none";
+        document.getElementById("emptyPreview").style.display = "block";
+    });
 
-          h(Route, {
-            path: "*",
-            element: h(DemoPage, {
-              title: "Somewhere else",
-              text: "Start from the cart."
-            })
-          })
-        )
-      );
-    }
+    // Reset everything
+    document.getElementById("resetBtn").addEventListener("click", function() {
+        form.reset();
 
-    return h(
-      MemoryRouter,
-      {
-        initialEntries: ["/cart", "/checkout"],
-        initialIndex: 1
-      },
-      h(App)
-    );
-  }
+        skills = [];
+        photoURL = "";
 
-  /* ------------------------------------------------------------------ */
-  /* Exercise 4 — Outlet                                                 */
-  /* ------------------------------------------------------------------ */
+        displaySkills();
+        clearErrors();
 
-  function OutletDemo() {
-    function DemoLayout() {
-      return h(
-        "div",
-        { className: "demo-shell" },
-
-        h("div", {
-          className: "demo-banner"
-        }, "Navbar — rendered by the layout, outside the Outlet"),
-
-        h(MiniNav, {
-          items: [
-            { to: "/", label: "Home", end: true },
-            { to: "/team", label: "Team" },
-            { to: "/pricing", label: "Pricing" }
-          ]
-        }),
-
-        h("div", {
-          className: "demo-slot"
-        }, h(Outlet)),
-
-        h("div", {
-          className: "demo-banner demo-banner--foot"
-        }, "Footer — also outside the Outlet")
-      );
-    }
-
-    function App() {
-      return h(
-        "div",
-        { className: "demo-inner" },
-
-        h(PathBar),
-
-        h(
-          Routes,
-          null,
-
-          h(
-            Route,
-            {
-              path: "/",
-              element: h(DemoLayout)
-            },
-
-            h(Route, {
-              index: true,
-              element: h(DemoPage, {
-                title: "Home",
-                text: "Only the block between the two banners is swapped by the router."
-              })
-            }),
-
-            h(Route, {
-              path: "team",
-              element: h(DemoPage, {
-                title: "Team",
-                text: "The navbar and footer did not re-render — they sit outside the Outlet."
-              })
-            }),
-
-            h(Route, {
-              path: "pricing",
-              element: h(DemoPage, {
-                title: "Pricing",
-                text: "Same layout, different child route."
-              })
-            })
-          ),
-
-          h(Route, {
-            path: "*",
-            element: h(DemoPage, {
-              title: "404",
-              text: "Unknown path."
-            })
-          })
-        )
-      );
-    }
-
-    return h(MemoryRouter, {
-      initialEntries: ["/"]
-    }, h(App));
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Practice challenge — the Course Catalog app                         */
-  /* ------------------------------------------------------------------ */
-
-  function CatalogDemo() {
-    return h(
-      MemoryRouter,
-      { initialEntries: ["/"] },
-      h(window.CourseCatalog.Routes)
-    );
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Mount everything                                                    */
-  /* ------------------------------------------------------------------ */
-
-  mount("ex1-link", LinkVsAnchorDemo);
-  mount("ex2-params", TwoParamsDemo);
-  mount("ex3-replace", ReplaceAfterSubmitDemo);
-  mount("ex4-outlet", OutletDemo);
-  mount("challenge", CatalogDemo);
-
-})();
+        document.getElementById("counter").textContent = "0 / 200";
+        document.getElementById("profilePreview").style.display = "none";
+        document.getElementById("emptyPreview").style.display = "block";
+    });
 </script>
 
 </body>

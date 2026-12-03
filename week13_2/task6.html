@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>Programming Skills | Week 13</title>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #3563e9;
+            --primary-dark: #2449bd;
+            --primary-light: #edf2ff;
+            --background: #f5f7fc;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #788398;
+            --border: #e3e8f1;
+            --success: #16865b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 28px 0 35px;
+            background: var(--background);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            width: min(1100px, 92%);
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .home-link {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .project-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 5px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .project-nav a {
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .project-nav a:hover,
+        .project-nav a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge {
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        /* Main card */
+
+        .card {
+            padding: 40px;
+            border: 1px solid var(--border);
+            border-radius: 23px;
+            background: var(--surface);
+            box-shadow: 0 15px 45px rgba(32, 55, 100, .06);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .kicker {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-bottom: 13px;
+            font-size: clamp(32px, 5vw, 46px);
+            line-height: 1.1;
+            letter-spacing: -1.8px;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .subtitle {
+            max-width: 600px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .hero-icon {
+            display: grid;
+            place-items: center;
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+            border-radius: 23px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 36px;
+        }
+
+        /* Main layout */
+
+        .editor-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(270px, .7fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: #fbfcff;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .panel-num {
+            display: grid;
+            place-items: center;
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .panel-heading h2 {
+            font-size: 18px;
+            letter-spacing: -.4px;
+        }
+
+        .required-note {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .limit-on {
+            color: var(--success);
+        }
+
+        /* Counter */
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 11px;
+        }
+
+        .counter-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .counter {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .counter.over {
+            color: var(--success);
+        }
+
+        .counter-track {
+            height: 8px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border-radius: 30px;
+            background: #e9edf5;
+        }
+
+        .counter-track span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #6c91ff, var(--primary));
+            transition: width .25s ease;
+        }
+
+        /* Skill checkboxes */
+
+        .check-field {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .check-pill {
+            position: relative;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .check-pill input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        .check-pill span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: white;
+            color: #566176;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .check-pill:hover span {
+            border-color: #a9bcf7;
+            background: #f8faff;
+            transform: translateY(-2px);
+        }
+
+        .check-pill input:checked + span {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(53, 99, 233, .07);
+        }
+
+        .check-pill input:focus-visible + span {
+            outline: 3px solid rgba(53, 99, 233, .3);
+            outline-offset: 3px;
+        }
+
+        .check-pill.muted {
+            cursor: not-allowed;
+        }
+
+        .check-pill.muted span {
+            opacity: .45;
+            background: #f0f2f6;
+            transform: none;
+        }
+
+        /* Buttons */
+
+        .button-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: #526078;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        /* Preview panel */
+
+        .preview-panel {
+            position: sticky;
+            top: 20px;
+        }
+
+        .selection-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 240px;
+            padding: 25px 18px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: white;
+            text-align: center;
+        }
+
+        .empty-selection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .empty-icon {
+            display: grid;
+            place-items: center;
+            width: 70px;
+            height: 70px;
+            margin-bottom: 17px;
+            border-radius: 21px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 29px;
+        }
+
+        .empty-selection p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .selection-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .preview-skill {
+            padding: 8px 13px;
+            border: 1px solid #d9e3ff;
+            border-radius: 30px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .selection-line {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .selection-status {
+            margin-top: 20px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: #f0f7f3;
+            color: var(--success);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+
+        .footer-note {
+            margin-top: 25px;
+            color: #9aa4b5;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+            .editor-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-panel {
+                position: static;
+            }
+
+            .selection-panel {
+                min-height: 190px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 20px 0 30px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .project-nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .project-nav a {
+                padding: 7px;
+                font-size: 10px;
+            }
+
+            .card {
+                padding: 24px 17px;
+                border-radius: 17px;
+            }
+
+            .hero {
+                align-items: flex-start;
+            }
+
+            .hero-icon {
+                width: 62px;
+                height: 62px;
+                border-radius: 16px;
+                font-size: 27px;
+            }
+
+            .panel {
+                padding: 20px 15px;
+            }
+
+            .check-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .required-note {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero-icon {
+                display: none;
+            }
+
+            .badge {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const SKILLS = [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "Node.js",
+            "Python"
+        ];
+
+        const LIMIT = 3;
+
+        function App() {
+            const [selected, setSelected] = useState([]);
+
+            // Adds or removes a skill from the selected list
+            function toggleSkill(skill) {
+                setSelected(previous => {
+                    if (previous.includes(skill)) {
+                        return previous.filter(item => item !== skill);
+                    }
+
+                    if (previous.length >= LIMIT) {
+                        return previous;
+                    }
+
+                    return [...previous, skill];
+                });
+            }
+
+            // Checks whether the maximum selection is reached
+            const atLimit = selected.length >= LIMIT;
+
+            // Clears all selected skills
+            function clearSkills() {
+                setSelected([]);
+            }
+
+            return (
+                <div className="page">
+
+                    {/* Navigation */}
+                    <div className="topbar">
+
+                        <a className="home-link" href="../../index.html">
+                            ← Coursework home
+                        </a>
+
+                        <nav className="project-nav" aria-label="Week 13 projects">
+                            <a href="./task1.html">Profile Editor</a>
+                            <a href="./task2.html">Multi-Step</a>
+                            <a href="./task3.html">Feedback</a>
+                            <a href="./task4.html">Bio Field</a>
+                            <a href="./task5.html">Contact</a>
+                            <a className="active" href="./task6.html">Skills</a>
+                        </nav>
+
+                        <span className="badge">
+                            Week 13 · Part 1
+                        </span>
+
+                    </div>
+
+                    <main className="card">
+
+                        {/* Header */}
+                        <header className="hero">
+
+                            <div>
+                                <p className="kicker">
+                                    Controlled Checkboxes · Derived Value
+                                </p>
+
+                                <h1>
+                                    Programming <span>Skills.</span>
+                                </h1>
+
+                                <p className="subtitle">
+                                    Select the programming skills you have learned.
+                                    You can choose up to three skills. Your selection
+                                    and progress update automatically.
+                                </p>
+                            </div>
+
+                            <div className="hero-icon" aria-hidden="true">
+                                {"</>"}
+                            </div>
+
+                        </header>
+
+                        <div className="editor-layout">
+
+                            {/* Skill selection */}
+                            <section
+                                className="panel form-panel"
+                                aria-labelledby="skills-title"
+                            >
+
+                                <div className="panel-heading">
+
+                                    <span className="panel-num">
+                                        06
+                                    </span>
+
+                                    <h2 id="skills-title">
+                                        Select your skills
+                                    </h2>
+
+                                    <span className={atLimit ? "required-note limit-on" : "required-note"}>
+                                        {atLimit
+                                            ? "Limit reached"
+                                            : `${LIMIT - selected.length} left`}
+                                    </span>
+
+                                </div>
+
+                                {/* Selection counter */}
+                                <div className="label-row">
+
+                                    <span className="counter-label">
+                                        Selected Skills
+                                    </span>
+
+                                    <span
+                                        id="skill-count"
+                                        className={atLimit ? "counter over" : "counter"}
+                                        aria-live="polite"
+                                    >
+                                        {selected.length} / {LIMIT}
+                                    </span>
+
+                                </div>
+
+                                {/* Progress bar */}
+                                <div
+                                    className="counter-track"
+                                    role="progressbar"
+                                    aria-label="Selected skills"
+                                    aria-valuemin="0"
+                                    aria-valuemax={LIMIT}
+                                    aria-valuenow={selected.length}
+                                >
+                                    <span
+                                        style={{
+                                            width: (selected.length / LIMIT) * 100 + "%"
+                                        }}
+                                    />
+                                </div>
+
+                                {/* Checkboxes */}
+                                <fieldset className="check-field skill-checks">
+
+                                    <legend className="sr-only">
+                                        Programming skills
+                                    </legend>
+
+                                    <div className="check-grid">
+
+                                        {SKILLS.map(skill => {
+
+                                            const checked = selected.includes(skill);
+
+                                            return (
+                                                <label
+                                                    className={
+                                                        "check-pill" +
+                                                        (checked ? " checked" : "") +
+                                                        (atLimit && !checked ? " muted" : "")
+                                                    }
+                                                    key={skill}
+                                                    htmlFor={`skill-${skill}`}
+                                                >
+
+                                                    <input
+                                                        id={`skill-${skill}`}
+                                                        type="checkbox"
+                                                        value={skill}
+                                                        checked={checked}
+                                                        disabled={atLimit && !checked}
+                                                        onChange={() => toggleSkill(skill)}
+                                                        aria-describedby="skill-count"
+                                                    />
+
+                                                    <span>
+                                                        {skill}
+                                                    </span>
+
+                                                </label>
+                                            );
+
+                                        })}
+
+                                    </div>
+
+                                </fieldset>
+
+                                {/* Clear button */}
+                                <div className="button-row">
+
+                                    <button
+                                        type="button"
+                                        onClick={clearSkills}
+                                        disabled={selected.length === 0}
+                                    >
+                                        Clear all selections
+                                    </button>
+
+                                </div>
+
+                            </section>
+
+                            {/* Live preview */}
+                            <aside
+                                className="preview-panel"
+                                aria-live="polite"
+                            >
+
+                                <div className="panel-heading">
+
+                                    <span className="panel-num">
+                                        ↗
+                                    </span>
+
+                                    <h2>
+                                        Your Selection
+                                    </h2>
+
+                                </div>
+
+                                <div className="selection-panel">
+
+                                    {selected.length === 0 ? (
+
+                                        <div className="empty-selection">
+
+                                            <div className="empty-icon" aria-hidden="true">
+                                                {"</>"}
+                                            </div>
+
+                                            <p>
+                                                No skills selected yet.
+                                            </p>
+
+                                        </div>
+
+                                    ) : (
+
+                                        <div className="selection-tags">
+
+                                            {selected.map(skill => (
+
+                                                <span
+                                                    className="preview-skill"
+                                                    key={skill}
+                                                >
+                                                    {skill}
+                                                </span>
+
+                                            ))}
+
+                                        </div>
+
+                                    )}
+
+                                    <p className="selection-line">
+
+                                        {selected.length === 0
+                                            ? "Pick up to three skills to see your selection here."
+                                            : selected.join(", ")}
+
+                                    </p>
+
+                                    {atLimit && (
+                                        <div className="selection-status">
+                                            Maximum of 3 skills selected
+                                        </div>
+                                    )}
+
+                                </div>
+
+                            </aside>
+
+                        </div>
+
+                    </main>
+
+                    <footer className="footer-note">
+                        Web Programming · K0126_002 · Week 13 · Part 1
+                    </footer>
+
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(
+            document.getElementById("root")
+        ).render(<App />);
+    </script>
+
+</body>
+</html>
