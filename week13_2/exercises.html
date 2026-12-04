@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a10">
+  <meta
+    name="description"
+    content="Week 13.2 — React Router practice exercises 1 to 4 with answers and explanations."
+  >
+  <title>Practice Exercises · Week 13.2</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .page {
+      padding: 88px 0 110px;
+    }
+
+    .page-head {
+      max-width: 780px;
+      margin-bottom: 54px;
+    }
+
+    .page-head h1 {
+      font-family: var(--display);
+      font-size: clamp(44px, 7vw, 82px);
+      font-weight: 500;
+      letter-spacing: -4px;
+      line-height: .96;
+    }
+
+    .page-head h1 span {
+      color: var(--accent);
+    }
+
+    .page-head p {
+      max-width: 560px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .eyebrow-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 2.4px;
+    }
+
+    .eyebrow-line::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .ex-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .ex-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(18, 22, 34, .96), rgba(12, 15, 24, .96));
+      transition: border-color .3s ease;
+    }
+
+    .ex-card:hover {
+      border-color: rgba(169, 155, 255, .32);
+    }
+
+    .ex-card summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px 24px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .ex-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ex-card .num {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding-top: 4px;
+    }
+
+    .ex-card .q {
+      flex: 1;
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -.3px;
+    }
+
+    .ex-card .toggle {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 1px;
+      padding-top: 5px;
+      transition: transform .3s ease;
+    }
+
+    .ex-card[open] .toggle {
+      transform: rotate(180deg);
+    }
+
+    .ex-body {
+      padding: 0 24px 24px 62px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ex-body p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .ex-body p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    pre {
+      margin-top: 16px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, .28);
+      color: #cfd6ea;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: .92em;
+      color: #cfd0ff;
+    }
+
+    pre code {
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-left: 2px solid var(--accent);
+      background: rgba(169, 155, 255, .06);
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+
+    .back-row {
+      margin-top: 46px;
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        padding: 60px 0 80px;
+      }
+
+      .page-head h1 {
+        font-size: clamp(40px, 12vw, 64px);
+        letter-spacing: -3px;
+      }
+
+      .ex-card summary {
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .ex-card .q {
+        font-size: 15px;
+      }
+
+      .ex-body {
+        padding: 0 18px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header class="topbar">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark">M.</span>
+        <span class="logo-text">MUKHAMMADAMIN / PORTFOLIO</span>
+      </a>
+      <a href="../index13_1.html" class="back-link">← Week 13.2</a>
+    </header>
+
+    <section class="page">
+      <div class="page-head">
+        <p class="eyebrow-line">PRACTICE EXERCISES 1 — 4 · 20%</p>
+        <h1>Router questions<span>.</span></h1>
+        <p>
+          Four questions from the Week 13 study guide. Open each one to compare
+          your answer with the explanation.
+        </p>
+      </div>
+
+      <div class="ex-list">
+
+        <details class="ex-card">
+          <summary>
+            <span class="num">01</span>
+            <span class="q">What does &lt;Link to="/profile"&gt; do differently from &lt;a href="/profile"&gt; in a React SPA?</span>
+            <span class="toggle">ANSWER ↓</span>
+          </summary>
+          <div class="ex-body">
+            <p>
+              <strong>&lt;Link&gt;</strong> uses React Router's history API to
+              update the URL and re-render only the matched component. There is
+              no full page reload, no network request for a new document, and
+              React state is preserved.
+            </p>
+            <p>
+              <strong>&lt;a href&gt;</strong> triggers a full browser navigation:
+              a new HTTP request is sent, the entire page (including
+              <code>index.html</code>) is fetched and re-parsed, and all React
+              state is lost.
+            </p>
+            <pre><code>// Full page reload — state is lost
+&lt;a href="/profile"&gt;Profile&lt;/a&gt;
+
+// Client-side navigation — state is kept
+import { Link } from 'react-router-dom';
+&lt;Link to="/profile"&gt;Profile&lt;/Link&gt;</code></pre>
+            <div class="note">
+              Rule of thumb: use <code>&lt;Link&gt;</code> for anything inside the
+              app, and a plain <code>&lt;a&gt;</code> only for external sites or
+              files.
+            </div>
+          </div>
+        </details>
+
+        <details class="ex-card">
+          <summary>
+            <span class="num">02</span>
+            <span class="q">For the route /products/:productId/reviews/:reviewId, write the useParams call to read both parameters.</span>
+            <span class="toggle">ANSWER ↓</span>
+          </summary>
+          <div class="ex-body">
+            <p>
+              <code>useParams()</code> returns an object whose keys are the
+              parameter names after the colon in the route path.
+            </p>
+            <pre><code>import { useParams } from 'react-router-dom';
+
+function ReviewDetail() {
+  const { productId, reviewId } = useParams();
+
+  // URL: /products/42/reviews/7
+  // productId = "42", reviewId = "7"
+
+  return &lt;h2&gt;Review {reviewId} for product {productId}&lt;/h2&gt;;
+}</code></pre>
+            <div class="note">
+              Values are always strings. Use <code>Number(productId)</code> if you
+              need a number.
+            </div>
+          </div>
+        </details>
+
+        <details class="ex-card">
+          <summary>
+            <span class="num">03</span>
+            <span class="q">After a form submission succeeds, you want to redirect to /success and prevent the user from going back to the form. What navigation call do you make?</span>
+            <span class="toggle">ANSWER ↓</span>
+          </summary>
+          <div class="ex-body">
+            <p>
+              Use <code>useNavigate()</code> with the <code>replace: true</code>
+              option. It replaces the current history entry instead of pushing a
+              new one, so pressing Back skips the form page entirely.
+            </p>
+            <pre><code>import { useNavigate } from 'react-router-dom';
+
+function CheckoutForm() {
+  const navigate = useNavigate();
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    await submitOrder();
+
+    // Replace /checkout with /success in history
+    navigate('/success', { replace: true });
+  }
+
+  return &lt;form onSubmit={handleSubmit}&gt;...&lt;/form&gt;;
+}</code></pre>
+            <div class="note">
+              A plain <code>navigate('/success')</code> would push a new entry, so
+              Back would return to the form.
+            </div>
+          </div>
+        </details>
+
+        <details class="ex-card">
+          <summary>
+            <span class="num">04</span>
+            <span class="q">What is the purpose of the &lt;Outlet /&gt; component, and where does it go?</span>
+            <span class="toggle">ANSWER ↓</span>
+          </summary>
+          <div class="ex-body">
+            <p>
+              <code>&lt;Outlet /&gt;</code> is a placeholder inside a parent
+              (layout) component. It tells React Router where to render the
+              matched child route's element. The parent layout renders once —
+              navbar, footer, sidebar — and only the child area changes.
+            </p>
+            <pre><code>import { Outlet } from 'react-router-dom';
+
+function Layout() {
+  return (
+    &lt;div&gt;
+      &lt;Navbar /&gt;
+      &lt;main&gt;
+        &lt;Outlet /&gt;   {/* child route renders here */}
+      &lt;/main&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            <div class="note">
+              It goes inside the layout component, typically between the navbar
+              and the footer. If the layout has no <code>&lt;Outlet /&gt;</code>,
+              the child routes have nowhere to render.
+            </div>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="back-row">
+        <a href="../index13_1.html" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 18px;border:1px solid rgba(169,155,255,.55);border-radius:9px;background:rgba(169,155,255,.12);color:#d9d2ff;font-size:11px;font-weight:600;">
+          ← Back to Week 13.2
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 MUKHAMMADAMIN KHAKIMOV</span>
+      <div class="footer-links">
+        <a href="https://github.com/Muxammadamin007" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <a href="../index.html">HOME ↗</a>
+      </div>
+      <span>WEEK 13.2 · REACT ROUTER</span>
+    </footer>
+  </main>
+</body>
+
+</html>
