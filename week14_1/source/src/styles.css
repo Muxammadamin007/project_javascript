@@ -1271,6 +1271,279 @@ h1 em {
   text-transform: uppercase;
 }
 
+/* ---------- Home signal, glance and route map ---------- */
+
+.signal-card {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background:
+    linear-gradient(160deg, rgba(157, 140, 255, 0.08), transparent 48%),
+    var(--panel);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+}
+
+.signal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.signal-identity {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 20px 18px 0;
+}
+
+.signal-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--panel-2);
+}
+
+.signal-identity strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.signal-identity a {
+  display: inline-block;
+  margin-top: 3px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.5px;
+}
+
+.signal-identity a:hover {
+  color: var(--text);
+}
+
+.signal-bio {
+  padding: 12px 18px 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.signal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.signal-stats > div {
+  padding: 14px 18px;
+  border-right: 1px solid var(--line);
+}
+
+.signal-stats > div:last-child {
+  border-right: 0;
+}
+
+.signal-stats strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.signal-stats span {
+  display: block;
+  margin-top: 6px;
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.signal-card .button {
+  margin: 16px 18px 18px;
+}
+
+.signal-card .muted-line {
+  margin: 18px;
+  border-bottom: 0;
+}
+
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.glance-cell {
+  padding: 22px 20px;
+  border-right: 1px solid var(--line);
+}
+
+.glance-cell:last-child {
+  border-right: 0;
+}
+
+.glance-cell strong {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.glance-cell h3 {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.glance-cell p {
+  margin-top: 4px;
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.4px;
+}
+
+.route-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(12, 16, 25, 0.72);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.route-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(157, 140, 255, 0.55);
+}
+
+.route-number {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.route-card h3 {
+  margin-top: 22px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.route-card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.route-open {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.route-card:hover .route-open {
+  color: var(--accent);
+}
+
+/* ---------- Detail extras ---------- */
+
+.detail-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-top: 22px;
+}
+
+.repo-id-card {
+  min-width: 190px;
+  padding: 20px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background:
+    linear-gradient(150deg, rgba(157, 140, 255, 0.09), transparent 55%),
+    var(--panel);
+  text-align: right;
+}
+
+.repo-id-card span {
+  display: block;
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.repo-id-card strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.commits-caption {
+  margin: -6px 0 16px;
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+
+.about-note {
+  max-width: 760px;
+  margin-top: 22px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(12, 16, 25, 0.6);
+}
+
+.about-note p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {
@@ -1308,6 +1581,18 @@ h1 em {
   .profile-card {
     grid-template-columns: 220px minmax(0, 1fr);
     gap: 28px;
+  }
+
+  .glance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .glance-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .glance-cell:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
   }
 }
 
@@ -1437,6 +1722,29 @@ h1 em {
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
+  }
+
+  .glance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .glance-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .glance-cell:last-child {
+    border-bottom: 0;
+  }
+
+  .route-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .repo-id-card {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
   }
 }
 

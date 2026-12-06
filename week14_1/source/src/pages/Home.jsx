@@ -1,76 +1,60 @@
 import { Link } from "react-router-dom";
-import { GITHUB_PROFILE, GITHUB_USERNAME, REPOS_URL } from "../config";
-
-const TASKS = [
-  {
-    number: "01",
-    title: "useFetch hook",
-    body: "One hook returns data, loading, error and reload. It checks res.ok, skips 204 responses and aborts stale requests."
-  },
-  {
-    number: "02",
-    title: "Repository list",
-    body: "The projects page reads the ten most recently updated public repositories from the GitHub REST API."
-  },
-  {
-    number: "03",
-    title: "Language filter",
-    body: "useState stores the selected language and .filter() narrows the array. Every button shows a live count."
-  },
-  {
-    number: "04",
-    title: "Repository detail",
-    body: "/projects/:name loads the repository metadata and its last three commits, including SHA, author and date."
-  },
-  {
-    number: "05",
-    title: "GitHub profile",
-    body: "/about reads the public profile and displays the avatar, bio, followers, following and repository count."
-  },
-  {
-    number: "06",
-    title: "Pages deployment",
-    body: "The production build is served by GitHub Pages at /project_javascript/week14_1/."
-  }
-];
-
-const ROUTES = [
-  ["/", "Assignment brief and checklist"],
-  ["/projects", "Repositories with a language filter"],
-  ["/projects/:name", "Repository metadata and last three commits"],
-  ["/about", "Live GitHub profile"]
-];
-
-const ENDPOINTS = [
-  ["GET", `/users/${GITHUB_USERNAME}`, "Profile"],
-  ["GET", `/users/${GITHUB_USERNAME}/repos`, "Repositories"],
-  ["GET", "/repos/:owner/:name", "Repository"],
-  ["GET", "/repos/:owner/:name/commits", "Last 3 commits"]
-];
+import {
+  GITHUB_PROFILE,
+  GITHUB_USERNAME,
+  PROFILE_URL,
+  REPOS_URL
+} from "../config";
+import useFetch from "../hooks/useFetch";
+import { languageLabel } from "../utils/format";
 
 function Home() {
+  const profile = useFetch(PROFILE_URL);
+  const repos = useFetch(REPOS_URL);
+
+  const repoList = Array.isArray(repos.data) ? repos.data : [];
+  const loading = profile.loading || repos.loading;
+  const failed = profile.error || repos.error;
+
+  const totalStars = repoList.reduce(
+    (total, repo) => total + (repo.stargazers_count || 0),
+    0
+  );
+
+  const languages = new Set(
+    repoList.map((repo) => languageLabel(repo.language))
+  );
+
+  const firstRepo = repoList[0]?.name;
+
+  const retry = () => {
+    profile.reload();
+    repos.reload();
+  };
+
   return (
     <section className="page">
       <div className="hero">
         <div className="hero-copy">
-          <span className="kicker">Week 14.1 · Assignment</span>
+          <span className="kicker">Week 14.1 · API integration</span>
           <h1>
             A portfolio
             <br />
             wired to <em>GitHub.</em>
           </h1>
           <p className="lede">
-            This build reads repositories, commits and profile data directly
-            from the public GitHub REST API. No mock data and no token — just
-            React, React Router and one reusable <code>useFetch</code> hook.
+            This assignment reads repositories, commits and profile data
+            straight from the public GitHub REST API. One custom{" "}
+            <code>useFetch</code> hook handles loading, errors and cleanup while
+            React Router turns URL parameters into real repository pages.
           </p>
 
           <div className="hero-actions">
             <Link to="/projects" className="button solid">
-              Open the repository list ↗
+              Browse repositories ↗
             </Link>
             <Link to="/about" className="button">
-              Load the profile →
+              About me →
             </Link>
           </div>
 
@@ -82,89 +66,180 @@ function Home() {
           </div>
         </div>
 
-        <aside className="endpoint-card" aria-label="API endpoints used">
-          <div className="endpoint-head">
-            <span>api.github.com</span>
+        <aside className="signal-card" aria-label="Live GitHub profile">
+          <div className="signal-head">
+            <span>GitHub signal</span>
             <span className="endpoint-status">
               <span className="live-dot" aria-hidden="true" />
-              public
+              live
             </span>
           </div>
 
-          {ENDPOINTS.map(([method, path, label]) => (
-            <div className="endpoint-row" key={path}>
-              <span className="method">{method}</span>
-              <span className="path">{path}</span>
-              <span className="endpoint-label">{label}</span>
-            </div>
-          ))}
+          {profile.data ? (
+            <>
+              <div className="signal-identity">
+                <img
+                  className="signal-avatar"
+                  src={profile.data.avatar_url}
+                  alt={`${profile.data.login} GitHub avatar`}
+                  width="56"
+                  height="56"
+                />
+                <div>
+                  <strong>{profile.data.name || profile.data.login}</strong>
+                  <a
+                    href={profile.data.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    @{profile.data.login} ↗
+                  </a>
+                </div>
+              </div>
 
-          <a
-            className="endpoint-foot"
-            href={REPOS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Inspect the raw repository response ↗
-          </a>
+              <p className="signal-bio">
+                {profile.data.bio ||
+                  "This GitHub profile has no bio yet. The repositories are the real introduction."}
+              </p>
+
+              <div className="signal-stats">
+                <div>
+                  <strong>{profile.data.public_repos}</strong>
+                  <span>repos</span>
+                </div>
+                <div>
+                  <strong>{profile.data.followers}</strong>
+                  <span>followers</span>
+                </div>
+                <div>
+                  <strong>{failed ? "—" : totalStars}</strong>
+                  <span>stars</span>
+                </div>
+              </div>
+            </>
+          ) : (
+            <p className="muted-line">
+              {profile.error
+                ? "The profile request did not finish."
+                : "Loading the GitHub profile…"}
+            </p>
+          )}
+
+          {failed ? (
+            <button type="button" className="button" onClick={retry}>
+              Try again ↻
+            </button>
+          ) : null}
         </aside>
       </div>
 
       <section className="section">
         <div className="section-head">
           <div>
-            <span className="kicker">What this assignment covers</span>
+            <span className="kicker">At a glance</span>
             <h2>
-              Six tasks<em>.</em>
+              Numbers from <em>the API.</em>
             </h2>
           </div>
           <span className="section-note">
-            Every item below is implemented
-            <br />
-            in this build.
+            {loading ? "Fetching live…" : "Fetched live · no mock data"}
           </span>
         </div>
 
-        <div className="task-grid">
-          {TASKS.map((task) => (
-            <article className="task-card" key={task.number}>
-              <span className="task-number">{task.number}</span>
-              <h3>{task.title}</h3>
-              <p>{task.body}</p>
-            </article>
-          ))}
+        <div className="glance-grid">
+          <article className="glance-cell">
+            <strong>{profile.data?.public_repos ?? "—"}</strong>
+            <h3>Public repos</h3>
+            <p>read from /users/:username</p>
+          </article>
+          <article className="glance-cell">
+            <strong>{profile.data?.followers ?? "—"}</strong>
+            <h3>Followers</h3>
+            <p>the profile endpoint</p>
+          </article>
+          <article className="glance-cell">
+            <strong>{repos.data ? totalStars : "—"}</strong>
+            <h3>Total stars</h3>
+            <p>summed across the repo list</p>
+          </article>
+          <article className="glance-cell">
+            <strong>{repos.data ? languages.size : "—"}</strong>
+            <h3>Languages</h3>
+            <p>distinct values of repo.language</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <span className="kicker">The route map</span>
+            <h2>
+              Three ways into <em>the data.</em>
+            </h2>
+          </div>
+          <span className="section-note">
+            Every screen uses the same hook
+            <br />
+            and the same API conventions.
+          </span>
+        </div>
+
+        <div className="route-cards">
+          <Link to="/projects" className="route-card">
+            <span className="route-number">01</span>
+            <h3>Projects</h3>
+            <p>
+              The ten most recently updated repositories, pulled live from the
+              GitHub API and filterable by language.
+            </p>
+            <span className="route-open">Open →</span>
+          </Link>
+
+          <Link
+            to={firstRepo ? `/projects/${firstRepo}` : "/projects"}
+            className="route-card"
+          >
+            <span className="route-number">02</span>
+            <h3>Repo detail</h3>
+            <p>
+              A data-driven page that reads the repository name from the URL and
+              loads its last three commits.
+            </p>
+            <span className="route-open">Open →</span>
+          </Link>
+
+          <Link to="/about" className="route-card">
+            <span className="route-number">03</span>
+            <h3>About</h3>
+            <p>
+              The GitHub profile endpoint: avatar, bio, followers and the public
+              repository count.
+            </p>
+            <span className="route-open">Open →</span>
+          </Link>
         </div>
       </section>
 
       <section className="section split">
         <div>
-          <div className="section-head compact">
-            <div>
-              <span className="kicker">Routes</span>
-              <h2>
-                Four screens<em>.</em>
-              </h2>
-            </div>
-          </div>
-
-          <div className="route-list">
-            {ROUTES.map(([path, description]) => (
-              <div className="route-row" key={path}>
-                <code>{path}</code>
-                <span>{description}</span>
-              </div>
-            ))}
-          </div>
+          <span className="kicker">Submission</span>
+          <h2>
+            Built for <em>the brief.</em>
+          </h2>
+          <p className="lede">
+            The production build is served by GitHub Pages at{" "}
+            <code>/project_javascript/week14_1/</code>. Source, routes and the
+            hook live in <code>week14_1/source/</code>.
+          </p>
         </div>
 
         <aside className="brief-card">
-          <span className="kicker">Submission</span>
-          <h3>GitHub Pages</h3>
+          <span className="kicker">Live account</span>
+          <h3>@{GITHUB_USERNAME}</h3>
           <p>
-            The production build is committed under{" "}
-            <code>project_javascript/week14_1/</code> and served by GitHub
-            Pages. The complete source lives in{" "}
-            <code>week14_1/source/</code>.
+            Repositories, commits, followers and the avatar are refreshed from
+            the public API on every uncached load.
           </p>
           <a
             className="button"
@@ -172,7 +247,7 @@ function Home() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            View @{GITHUB_USERNAME} on GitHub ↗
+            View on GitHub ↗
           </a>
         </aside>
       </section>

@@ -11,6 +11,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>Week 14.1 · GitHub API Portfolio</title>
+    <script>
+      /* GitHub Pages serves 404.html for deep links. It forwards the path
+         here as ?/path, and this restores the real URL before React mounts. */
+      (function () {
+        var base = "/project_javascript/week14_1/";
+        var search = window.location.search;
+        if (search.indexOf("?/") === 0) {
+          var path = search.slice(2).split("&").join("?");
+          window.history.replaceState(null, "", base + path + window.location.hash);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

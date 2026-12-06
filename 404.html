@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found</title>
+    <script>
+      /* Week 14.1 uses clean BrowserRouter URLs. GitHub Pages answers a deep
+         link with this 404 page, so forward the path back to the app. */
+      (function () {
+        var prefix = "/project_javascript/week14_1/";
+        var path = window.location.pathname;
+
+        if (path.indexOf(prefix) === 0) {
+          var rest = path.slice(prefix.length) + window.location.search;
+          window.location.replace(prefix + "?/" + rest);
+        }
+      })();
+    </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #070910;
+        color: #f1f3f8;
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        max-width: 460px;
+        padding: 40px 24px;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 34px;
+        margin: 0 0 12px;
+      }
+
+      p {
+        margin: 0 0 20px;
+        color: #98a1b5;
+        line-height: 1.7;
+      }
+
+      a {
+        color: #9d8cff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found.</h1>
+      <p>This address does not exist on the course site.</p>
+      <a href="/project_javascript/">← Back to the course hub</a>
+    </main>
+  </body>
+</html>

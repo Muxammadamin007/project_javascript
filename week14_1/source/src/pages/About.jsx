@@ -3,18 +3,13 @@ import { PROFILE_URL } from "../config";
 import useFetch from "../hooks/useFetch";
 import { formatDate } from "../utils/format";
 
-function normalizeUrl(value) {
-  if (!value) return "";
-  return /^https?:\/\//i.test(value) ? value : `https://${value}`;
-}
-
 function About() {
   const { data: profile, loading, error, reload } = useFetch(PROFILE_URL);
 
   if (loading) {
     return (
       <section className="page">
-        <span className="kicker">Task 05 · Profile</span>
+        <span className="kicker">GitHub profile</span>
         <h1>
           The profile<em>.</em>
         </h1>
@@ -26,7 +21,7 @@ function About() {
   if (error) {
     return (
       <section className="page">
-        <span className="kicker">Task 05 · Profile</span>
+        <span className="kicker">GitHub profile</span>
         <h1>
           The profile<em>.</em>
         </h1>
@@ -51,7 +46,6 @@ function About() {
   ];
 
   const facts = [
-    ["Login", `@${profile.login}`],
     ["Location", profile.location || "Not shared"],
     ["Company", profile.company || "Not shared"],
     ["Joined", formatDate(profile.created_at)],
@@ -65,18 +59,18 @@ function About() {
     <section className="page">
       <div className="page-head">
         <div>
-          <span className="kicker">Task 05 · Profile</span>
+          <span className="kicker">GitHub profile</span>
           <h1>
             The GitHub profile<em>.</em>
           </h1>
           <p className="lede">
-            This page calls <code>GET /users/{profile.login}</code> and renders
-            the live avatar, bio, follower counts and public repository total.
+            Loaded from <code>/users/{profile.login}</code> with the same
+            three-state <code>useFetch</code> hook as every other page.
           </p>
         </div>
 
         <a
-          className="button endpoint-button"
+          className="button"
           href={profile.html_url}
           target="_blank"
           rel="noopener noreferrer"
@@ -93,9 +87,7 @@ function About() {
         />
 
         <div className="profile-body">
-          <span className="kicker">
-            {profile.hireable ? "Open to work" : "Public GitHub profile"}
-          </span>
+          <span className="kicker">Developer profile</span>
           <h2>{name}</h2>
           <a
             className="profile-login"
@@ -127,27 +119,18 @@ function About() {
                 <strong>{value}</strong>
               </div>
             ))}
-
-            {profile.blog ? (
-              <div className="fact-row">
-                <span>Website</span>
-                <a
-                  href={normalizeUrl(profile.blog)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {profile.blog} ↗
-                </a>
-              </div>
-            ) : null}
           </div>
         </div>
       </article>
 
-      <p className="api-footnote">
-        GET <code>users/{profile.login}</code> · avatar, bio and follower data
-        refreshed on every load
-      </p>
+      <aside className="about-note">
+        <span className="kicker">No mock data</span>
+        <p>
+          Everything on this page comes from the public GitHub REST API. If the
+          profile changes on GitHub, this page changes on the next uncached
+          load.
+        </p>
+      </aside>
     </section>
   );
 }

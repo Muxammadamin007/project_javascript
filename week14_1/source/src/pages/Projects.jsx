@@ -50,25 +50,17 @@ function Projects() {
     <section className="page">
       <div className="page-head">
         <div>
-          <span className="kicker">Task 02 · Repositories</span>
+          <span className="kicker">Live from GitHub</span>
           <h1>
-            Repositories<em>.</em>
+            My repositories<em>.</em>
           </h1>
           <p className="lede">
-            The ten most recently updated public repositories on{" "}
-            <strong>@{GITHUB_USERNAME}</strong>. Choose a language and the list
-            is filtered with <code>useState</code> + <code>.filter()</code>.
+            Fetched from{" "}
+            <code>users/{GITHUB_USERNAME}/repos</code> with{" "}
+            <code>useFetch</code>. Pick a language to narrow the list — the
+            filter is plain <code>useState</code> and <code>.filter()</code>.
           </p>
         </div>
-
-        <a
-          className="button endpoint-button"
-          href={REPOS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Raw API response ↗
-        </a>
       </div>
 
       {loading ? <LoadingState label="Loading repositories from GitHub…" /> : null}
@@ -124,8 +116,8 @@ function Projects() {
               <span className="state-kicker">No signal</span>
               <h2>No {filter} repositories in this list.</h2>
               <p>
-                The API returned ten repositories and none of them use that
-                language. Show everything instead.
+                None of the fetched repositories use that language. Show
+                everything instead.
               </p>
               <button
                 type="button"
@@ -136,11 +128,6 @@ function Projects() {
               </button>
             </div>
           )}
-
-          <p className="api-footnote">
-            GET <code>users/{GITHUB_USERNAME}/repos?sort=updated&amp;per_page=10</code>{" "}
-            · responses cached for five minutes
-          </p>
         </>
       ) : null}
     </section>

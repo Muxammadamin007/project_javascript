@@ -9,8 +9,6 @@ import {
 const pad = (value) => (value < 10 ? `0${value}` : String(value));
 
 function RepoCard({ repo, index }) {
-  const topics = Array.isArray(repo.topics) ? repo.topics : [];
-
   return (
     <article className="repo-card" style={{ animationDelay: `${index * 40}ms` }}>
       <div className="repo-top">
@@ -25,16 +23,6 @@ function RepoCard({ repo, index }) {
       </h3>
 
       <p className="repo-desc">{displayDescription(repo.description)}</p>
-
-      {topics.length ? (
-        <div className="topics">
-          {topics.slice(0, 4).map((topic) => (
-            <span className="topic" key={topic}>
-              {topic}
-            </span>
-          ))}
-        </div>
-      ) : null}
 
       <div className="repo-meta">
         <span>
@@ -53,15 +41,6 @@ function RepoCard({ repo, index }) {
         <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
           GitHub ↗
         </a>
-        {repo.homepage ? (
-          <a
-            href={repo.homepage}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Live ↗
-          </a>
-        ) : null}
       </div>
     </article>
   );

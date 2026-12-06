@@ -7,7 +7,6 @@ import {
   displayDescription,
   firstLine,
   formatDate,
-  languageClass,
   languageLabel,
   shortSha,
   timeAgo
@@ -61,15 +60,16 @@ function ProjectDetail() {
 
   const info = repo.data;
   const commitList = Array.isArray(commits.data) ? commits.data : [];
-  const topics = Array.isArray(info.topics) ? info.topics : [];
 
   const facts = [
-    ["Repo ID", info.id],
-    ["Created", formatDate(info.created_at)],
-    ["Last push", timeAgo(info.pushed_at)],
-    ["Size", `${info.size} KB`],
+    ["Language", languageLabel(info.language)],
+    ["Stars", info.stargazers_count],
+    ["Forks", info.forks_count],
     ["Watchers", info.watchers_count],
-    ["Visibility", info.visibility || (info.private ? "Private" : "Public")]
+    ["Open issues", info.open_issues_count],
+    ["Default branch", info.default_branch],
+    ["Created", formatDate(info.created_at)],
+    ["Last push", timeAgo(info.pushed_at)]
   ];
 
   return (
@@ -98,89 +98,37 @@ function ProjectDetail() {
             <em>.</em>
           </h1>
           <p className="lede">{displayDescription(info.description)}</p>
-        </div>
 
-        <div className="detail-links">
-          <a
-            className="button solid"
-            href={info.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open on GitHub ↗
-          </a>
-          {info.homepage ? (
+          <div className="detail-links">
             <a
-              className="button"
-              href={info.homepage}
+              className="button solid"
+              href={info.html_url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Live demo ↗
+              Open on GitHub ↗
             </a>
-          ) : null}
+          </div>
         </div>
-      </div>
 
-      <div className="meta-grid">
-        <div className="meta-cell">
-          <span className="meta-key">Language</span>
-          <span className="meta-value">
-            <span
-              className={`lang-dot ${languageClass(info.language)}`}
-              aria-hidden="true"
-            />
-            {languageLabel(info.language)}
-          </span>
-        </div>
-        <div className="meta-cell">
-          <span className="meta-key">Stars</span>
-          <span className="meta-value">{info.stargazers_count}</span>
-        </div>
-        <div className="meta-cell">
-          <span className="meta-key">Forks</span>
-          <span className="meta-value">{info.forks_count}</span>
-        </div>
-        <div className="meta-cell">
-          <span className="meta-key">Open issues</span>
-          <span className="meta-value">{info.open_issues_count}</span>
-        </div>
-        <div className="meta-cell">
-          <span className="meta-key">Default branch</span>
-          <span className="meta-value">{info.default_branch}</span>
-        </div>
-        <div className="meta-cell">
-          <span className="meta-key">Last push</span>
-          <span className="meta-value">{timeAgo(info.pushed_at)}</span>
-        </div>
-        <div className="meta-cell">
-          <span className="meta-key">Created</span>
-          <span className="meta-value">{formatDate(info.created_at)}</span>
-        </div>
-        <div className="meta-cell">
-          <span className="meta-key">Size</span>
-          <span className="meta-value">{info.size} KB</span>
-        </div>
+        <aside className="repo-id-card" aria-label="Repository ID">
+          <span>Repo ID</span>
+          <strong>{info.id}</strong>
+        </aside>
       </div>
 
       <div className="detail-grid">
         <article>
-          {topics.length ? (
-            <>
-              <h2 className="block-title">Topics</h2>
-              <div className="topics">
-                {topics.map((topic) => (
-                  <span className="topic" key={topic}>
-                    {topic}
-                  </span>
-                ))}
-              </div>
-            </>
-          ) : null}
-
           <h2 className="block-title">
-            Last three commits<em>.</em>
+            Recent commits<em>.</em>
           </h2>
+          <p className="commits-caption">
+            The last three commits, fetched from{" "}
+            <code>
+              /repos/{info.full_name}/commits?per_page=3
+            </code>
+            .
+          </p>
 
           {commits.loading ? (
             <p className="muted-line">Loading commits…</p>
@@ -234,6 +182,10 @@ function ProjectDetail() {
               ))}
             </ol>
           ) : null}
+
+          <Link to="/projects" className="button detail-fallback">
+            ← All projects
+          </Link>
         </article>
 
         <aside className="side-panel">
@@ -248,7 +200,7 @@ function ProjectDetail() {
           </div>
 
           <div className="side-note">
-            <span className="kicker">Endpoint</span>
+            <span className="kicker">Endpoints</span>
             <code>/repos/{info.full_name}</code>
             <code>/repos/{info.full_name}/commits?per_page=3</code>
           </div>

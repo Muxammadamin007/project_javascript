@@ -11,8 +11,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>Week 14.1 · GitHub API Portfolio</title>
-    <script type="module" crossorigin src="/project_javascript/week14_1/assets/index-B4aUe8M4.js"></script>
-    <link rel="stylesheet" crossorigin href="/project_javascript/week14_1/assets/index-DdiHwrf-.css">
+    <script>
+      /* GitHub Pages serves 404.html for deep links. It forwards the path
+         here as ?/path, and this restores the real URL before React mounts. */
+      (function () {
+        var base = "/project_javascript/week14_1/";
+        var search = window.location.search;
+        if (search.indexOf("?/") === 0) {
+          var path = search.slice(2).split("&").join("?");
+          window.history.replaceState(null, "", base + path + window.location.hash);
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/project_javascript/week14_1/assets/index-Bq3odYUZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/project_javascript/week14_1/assets/index-aJkcKBPz.css">
   </head>
   <body>
     <div id="root"></div>

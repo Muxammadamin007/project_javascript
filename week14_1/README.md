@@ -16,6 +16,7 @@ assignment build, not the personal portfolio: four screens, one reusable
 | 04 | Repository detail at `/projects/:name` with metadata and the last three commits | `source/src/pages/ProjectDetail.jsx` |
 | 05 | GitHub profile at `/about` — avatar, bio, followers, following, public repos | `source/src/pages/About.jsx` |
 | 06 | Loading, error, rate-limit, empty and 404 states with retry | `source/src/components/FetchState.jsx` |
+| 07 | Home dashboard — live profile card, public repos / followers / total stars / language totals, route map | `source/src/pages/Home.jsx` |
 
 ## Routes
 
@@ -24,6 +25,10 @@ assignment build, not the personal portfolio: four screens, one reusable
 - `/projects/:name` — repository metadata and last three commits
 - `/about` — live GitHub profile
 - `*` — catch-all 404
+
+Clean `BrowserRouter` URLs are supported on GitHub Pages by
+`../404.html`, which forwards deep links back to `?/path`; `index.html`
+restores the real path before React mounts.
 
 ## Build
 
