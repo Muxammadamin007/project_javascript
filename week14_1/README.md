@@ -1,31 +1,47 @@
-# Week 14.1 — GitHub API Portfolio
+# Week 14.1 — GitHub API Assignment
 
 Live: https://muxammadamin007.github.io/project_javascript/week14_1/
 
-This folder contains the production build of the Week 14.1 homework. The
-application itself is maintained in
-[Muxammadamin007/Portfolio](https://github.com/Muxammadamin007/Portfolio).
+A standalone React + Vite implementation of the Week 14.1 brief. It is an
+assignment build, not the personal portfolio: four screens, one reusable
+`useFetch` hook and nothing but live GitHub REST API data.
 
-## Checklist
+## Tasks
 
-- `src/hooks/useFetch.js` returns `{ data, loading, error, reload }`, checks
-  `res.ok`, handles `204 No Content` and aborts stale requests.
-- `/projects` fetches `users/Muxammadamin007/repos` and filters by language
-  with `useState` + `.filter()`.
-- `/projects/:name` fetches the repository and its last three commits.
-- `/about` fetches the GitHub profile: avatar, bio, followers, following and
-  public repository count.
-- Loading, error, rate-limit and empty states include a retry button.
-- Deployed to GitHub Pages.
+| # | Task | Where |
+|---|------|-------|
+| 01 | `useFetch` hook — `{ data, loading, error, reload }`, checks `res.ok`, skips `204`, aborts stale requests, 5-minute cache | `source/src/hooks/useFetch.js` |
+| 02 | Repository list from `GET /users/:user/repos?sort=updated&per_page=10` | `source/src/pages/Projects.jsx` |
+| 03 | Language filter with `useState` + `.filter()`, live counts per language | `source/src/pages/Projects.jsx` |
+| 04 | Repository detail at `/projects/:name` with metadata and the last three commits | `source/src/pages/ProjectDetail.jsx` |
+| 05 | GitHub profile at `/about` — avatar, bio, followers, following, public repos | `source/src/pages/About.jsx` |
+| 06 | Loading, error, rate-limit, empty and 404 states with retry | `source/src/components/FetchState.jsx` |
+
+## Routes
+
+- `/` — assignment brief, endpoint list, task checklist
+- `/projects` — repositories + language filter
+- `/projects/:name` — repository metadata and last three commits
+- `/about` — live GitHub profile
+- `*` — catch-all 404
 
 ## Build
 
-The build uses the course-repository base path:
+The deployed files (`index.html`, `assets/`) are the production build. The
+source lives in `source/`.
 
 ```bash
-npm run build -- --base=/project_javascript/week14_1/
+cd source
+npm install
+npm run build        # base is /project_javascript/week14_1/
 ```
 
-The output is copied into this folder. The editorial design, page copy and
-curated project notes stay in `src/data.js`; repository metadata and commits
-are live GitHub API data.
+`vite.config.js` already sets the Pages base path. Copy `source/dist/*` next to
+this README after a rebuild.
+
+## Notes
+
+- No token is used. The unauthenticated GitHub API allows 60 requests per hour
+  per address, so successful responses are cached in memory for five minutes.
+- Data is live: repository counts, commit SHAs, follower totals and the avatar
+  all come from `api.github.com` on every uncached load.
