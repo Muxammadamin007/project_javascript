@@ -32,18 +32,23 @@
 
     React.useEffect(function () {
       var map = {
-        "/": "Home",
-        "/about": "About",
-        "/projects": "Projects",
+        "/": "Index",
+        "/about": "Profile",
+        "/projects": "Archive",
         "/contact": "Contact"
       };
 
       var page = map[location.pathname];
+
       if (!page && location.pathname.indexOf("/projects/") === 0) {
-        page = "Project";
+        var id = location.pathname.replace("/projects/", "");
+        var project = window.PORTFOLIO_DATA.projects.find(function (item) {
+          return item.id === id;
+        });
+        page = project ? project.title : "Not found";
       }
 
-      document.title = (page ? page + " · " : "") + "Mukhammadamin Khakimov — Portfolio SPA";
+      document.title = (page ? page + " · " : "") + "Mukhammadamin Khakimov";
     }, [location.pathname]);
 
     return null;
