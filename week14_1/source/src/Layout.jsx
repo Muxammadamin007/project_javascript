@@ -4,6 +4,8 @@ import { GITHUB_PROFILE, GITHUB_USERNAME } from "./config";
 const NAV = [
   { to: "/", label: "Brief", end: true },
   { to: "/projects", label: "Projects" },
+  { to: "/notes", label: "Exercises" },
+  { to: "/explorer", label: "Explorer" },
   { to: "/about", label: "About" }
 ];
 

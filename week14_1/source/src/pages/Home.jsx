@@ -221,6 +221,54 @@ function Home() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <span className="kicker">This week's deliverables</span>
+            <h2>
+              Three parts, <em>100%.</em>
+            </h2>
+          </div>
+          <span className="section-note">
+            Live site 40% · exercises 30%
+            <br />
+            practice challenge 30%
+          </span>
+        </div>
+
+        <div className="material-grid">
+          <Link to="/projects" className="material-card">
+            <span className="material-weight">40%</span>
+            <h3>GitHub-powered portfolio</h3>
+            <p>
+              Projects page with the language filter, detail pages with the last
+              three commits, and the profile page.
+            </p>
+            <span className="material-open">Open the portfolio →</span>
+          </Link>
+
+          <Link to="/notes" className="material-card">
+            <span className="material-weight">30%</span>
+            <h3>Exercises 1–4</h3>
+            <p>
+              The four API Integration questions answered, with live demos for
+              the post fetch and the status / content-type check.
+            </p>
+            <span className="material-open">Open the exercises →</span>
+          </Link>
+
+          <Link to="/explorer" className="material-card">
+            <span className="material-weight">30%</span>
+            <h3>Practice challenge</h3>
+            <p>
+              A repository explorer: username input, loading and 404 states,
+              repository cards and a language filter.
+            </p>
+            <span className="material-open">Open the explorer →</span>
+          </Link>
+        </div>
+      </section>
+
       <section className="section split">
         <div>
           <span className="kicker">Submission</span>
