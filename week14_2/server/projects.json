@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Student Grade Calculator",
+    "description": "A Node.js CLI that reads students.json, averages each score set, assigns A–F and writes grades.json.",
+    "stack": ["Node.js", "fs", "JSON"],
+    "link": "/project_javascript/week14_2/grade-calculator"
+  },
+  {
+    "title": "Static Node Server",
+    "description": "A server built on the http module with four routes, a 404 fallback and a dotenv port.",
+    "stack": ["Node.js", "http", "dotenv"],
+    "link": "/project_javascript/week14_2/node-server"
+  },
+  {
+    "title": "React Portfolio",
+    "description": "A React front end that fetches its project list from /api/projects and falls back to bundled data.",
+    "stack": ["React", "Vite", "fetch"],
+    "link": "/project_javascript/week14_2/portfolio"
+  }
+]

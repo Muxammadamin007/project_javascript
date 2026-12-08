@@ -6,15 +6,23 @@
     <meta name="robots" content="noindex" />
     <title>Page not found</title>
     <script>
-      /* Week 14.1 uses clean BrowserRouter URLs. GitHub Pages answers a deep
-         link with this 404 page, so forward the path back to the app. */
+      /* Weeks 14.1 and 14.2 use clean BrowserRouter URLs. GitHub Pages answers
+         a deep link with this 404 page, so forward the path back to the app. */
       (function () {
-        var prefix = "/project_javascript/week14_1/";
+        var prefixes = [
+          "/project_javascript/week14_1/",
+          "/project_javascript/week14_2/"
+        ];
         var path = window.location.pathname;
 
-        if (path.indexOf(prefix) === 0) {
-          var rest = path.slice(prefix.length) + window.location.search;
-          window.location.replace(prefix + "?/" + rest);
+        for (var i = 0; i < prefixes.length; i += 1) {
+          var prefix = prefixes[i];
+
+          if (path.indexOf(prefix) === 0) {
+            var rest = path.slice(prefix.length) + window.location.search;
+            window.location.replace(prefix + "?/" + rest);
+            return;
+          }
         }
       })();
     </script>

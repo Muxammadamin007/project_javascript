@@ -1,0 +1,14 @@
+{
+  "name": "week14-2-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 14.2 — Node.js http server, students and portfolio data",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "grades": "node grades.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

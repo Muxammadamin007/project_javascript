@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070910" />
+    <meta
+      name="description"
+      content="Week 14.2 — Node.js server, student grade calculator, Node practice exercises and a React portfolio connected to a Node API."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Week 14.2 · Node.js Tasks</title>
+    <script>
+      (function () {
+        var base = "/project_javascript/week14_2/";
+        var search = window.location.search;
+        if (search.indexOf("?/") === 0) {
+          var path = search.slice(2).split("&").join("?");
+          window.history.replaceState(null, "", base + path + window.location.hash);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
